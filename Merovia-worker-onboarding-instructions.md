@@ -53,21 +53,14 @@ curl https://raw.githubusercontent.com/creationix/nvm/master/install.sh | bash
 source ~/.bashrc  
 nvm install --lts 
 ```
-Clone the repo with scripts:
-
-```bash
-git clone https://<YOUR_GITHUB_TOKEN>@github.com/subsquid/subsquid-network-contracts.git
-cd subsquid-network-contracts
-npm ci
-```
 
 Register the worker using the private key of the wallet and the peer ID from Step 4.
 The wallet must hold at least `100_000` tSQD and some `AGOR` for gas fees.
 
-Run the worker registration script:
+Run the worker registration script using [subsquid-network package](https://www.npmjs.com/package/subsquid-network):
 
 ```bash
-RPC_PROVIDER_URL=https://arbitrum-goerli.public.blastapi.io NETWORK_NAME=arbitrum-goerli npm run register-worker <peerID> <wallet key>
+RPC_PROVIDER_URL=https://arbitrum-goerli.public.blastapi.io NETWORK_NAME=arbitrum-goerli npx subsquid-network <peerID> <wallet key>
 ```
 
 6. Setup read data access credentials via env variables:
