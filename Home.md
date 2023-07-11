@@ -1,1 +1,1 @@
-Welcome to the subsquid-network-contracts wiki!
+Welcome to the Subsquid Network wiki!
