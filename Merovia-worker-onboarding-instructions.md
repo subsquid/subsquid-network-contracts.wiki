@@ -60,7 +60,8 @@ The wallet must hold at least `100_000` tSQD and some `AGOR` for gas fees.
 Run the worker registration script using [subsquid-network package](https://www.npmjs.com/package/subsquid-network):
 
 ```bash
-RPC_PROVIDER_URL=https://arbitrum-goerli.public.blastapi.io NETWORK_NAME=arbitrum-goerli npx subsquid-network <peerID> <wallet key>
+npm i -g subsquid-network
+RPC_PROVIDER_URL=https://arbitrum-goerli.public.blastapi.io NETWORK_NAME=arbitrum-goerli npx subsquid-network-register <peerID> <wallet key>
 ```
 
 6. Setup read data access credentials via env variables:
