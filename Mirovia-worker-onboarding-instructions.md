@@ -85,4 +85,55 @@ nohup python -m etha.worker.p2p --router-id 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZr
 
 ## Running using Docker
 
-TBD
+#### Prerequisites
+* Docker engine (tested with version 24.0.4)
+* Docker compose (tested with version 2.19.1)
+* 500 GiB of free disk space
+* public IP and one port open for incoming TCP traffic (default is 12345, but can be changed)
+
+#### Steps
+
+1. Create a new directory and save this `docker-compose.yml` file in it.
+```yaml
+version: "3.8"
+
+services:
+
+  rpc_node:
+    image: subsquid/rpc-node:mirovia
+    environment:
+      P2P_LISTEN_ADDR: /ip4/0.0.0.0/tcp/12345
+      RPC_LISTEN_ADDR: 0.0.0.0:50051
+      BOOT_NODES: >
+        12D3KooWSRvKpvNbsrGbLXGFZV7GYdcrYNh4W2nipwHHMYikzV58 /dns4/testnet.subsquid.io/tcp/22345,
+        12D3KooWQC9tPzj2ShLn39RFHS5SGbvbP2pEd7bJ61kSW2LwxGSB /dns4/testnet.subsquid.io/tcp/22346
+      KEY_PATH: /app/data/key
+    volumes:
+      - ./:/app/data
+    ports:
+      - "${LISTEN_PORT:-12345}:12345"
+
+  worker:
+    depends_on:
+      rpc_node:
+        condition: service_healthy
+    image: subsquid/p2p-worker:mirovia
+    environment:
+      PROXY_ADDR: rpc_node:50051
+      SCHEDULER_ID: 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU
+      AWS_ACCESS_KEY_ID: 66dfc7705583f6fd9520947ac10d7e9f
+      AWS_SECRET_ACCESS_KEY: a68fdd7253232e30720a4c125f35a81bd495664a154b1643b5f5d4a4a5280a4f
+      AWS_S3_ENDPOINT: https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
+      AWS_REGION: auto
+    volumes:
+      - ./data:/app/data
+```
+
+2. Run `docker compose up -d` to start the node. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
+
+3. Inspect logs of the `rpc_node` container and copy your peer ID.
+```
+rpc_node-1  | 2023-07-21T10:06:30.755Z INFO  [subsquid_network_transport::transport] Local peer ID: <THIS IS WHAT YOU NEED TO COPY>
+```
+
+4. Get some tSQD and register your peer ID on chain (see point 5. in the "Building from sources" section).
