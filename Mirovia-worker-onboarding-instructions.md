@@ -32,7 +32,14 @@ pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://<YOUR_GITHUB_TOKE
 4. Run the network node (assuming you are in the `subsquid-network/transport` directory). The command below uses `nohup`, you may also consider running it with `systemd`. The keyfile will be created at the provided path. The libp2p port, specified by the `--listen` flag, should be open (in the reference command below the node listens on `12345`):
 
 ```bash
-nohup cargo run --release --features rpc --bin node -- --listen /ip4/0.0.0.0/tcp/12345 --key </path/where/you/want/to/store/your/network/key> --boot-nodes '12D3KooWSRvKpvNbsrGbLXGFZV7GYdcrYNh4W2nipwHHMYikzV58 /dns4/testnet.subsquid.io/tcp/22345, 12D3KooWQC9tPzj2ShLn39RFHS5SGbvbP2pEd7bJ61kSW2LwxGSB /dns4/testnet.subsquid.io/tcp/22346' --bootstrap --mode rpc > network.log 2>&1 &
+nohup cargo run --release --features rpc --bin node -- \
+    --listen /ip4/0.0.0.0/tcp/12345 \
+    --key </path/where/you/want/to/store/your/network/key> \
+    --boot-nodes '12D3KooWSRvKpvNbsrGbLXGFZV7GYdcrYNh4W2nipwHHMYikzV58 /dns4/testnet.subsquid.io/tcp/22345' \
+    --boot-nodes '12D3KooWQC9tPzj2ShLn39RFHS5SGbvbP2pEd7bJ61kSW2LwxGSB /dns4/testnet.subsquid.io/tcp/22346' \
+    --bootstrap \
+    --mode rpc \
+    > network.log 2>&1 &
 ```
 Copy the peer ID that will be printed in the console. It will be needed for on-chain registration.
 
@@ -80,7 +87,11 @@ source .s3-access
 7. Run the worker process (in the console where you have your virtualenv active). You may run it with `systemd` instead of `nohup` to tolerate server restarts.
 
 ```bash
-nohup python -m etha.worker.p2p --router-id 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU --data-dir </path/where/you/want/to/store/downloaded/data> --proxy localhost:50051 > worker.log 2>&1 &
+nohup python -m etha.worker.p2p \
+    --router-id 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU \
+    --data-dir </path/where/you/want/to/store/downloaded/data> \
+    --proxy localhost:50051 \
+    > worker.log 2>&1 &
 ```
 
 ## Running using Docker
