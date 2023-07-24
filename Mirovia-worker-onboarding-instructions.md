@@ -110,8 +110,8 @@ nohup python -m etha.worker.p2p \
 
 docker compose --version >/dev/null || (echo "Docker compose not installed"; exit 1)
 
-export UID=$(id -u)
-export GID=$(id -g)
+export USER_ID=$(id -u)
+export GROUP_ID=$(id -g)
 
 cat <<EOF > docker-compose.yml
 version: "3.8"
@@ -129,7 +129,7 @@ services:
       KEY_PATH: /app/data/key
     volumes:
       - ./:/app/data
-    user: "${UID}:${GID}"
+    user: "${USER_ID}:${GROUP_ID}"
     ports:
       - "${LISTEN_PORT:-12345}:12345"
 
@@ -147,7 +147,7 @@ services:
       AWS_REGION: auto
     volumes:
       - ./:/app/data
-    user: "${UID}:${GID}"
+    user: "${USER_ID}:${GROUP_ID}"
 EOF
 
 exec docker compose "$@"
