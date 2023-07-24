@@ -104,8 +104,16 @@ nohup python -m etha.worker.p2p \
 
 #### Steps
 
-1. Create a new directory and save this `docker-compose.yml` file in it.
-```yaml
+1. Create a new directory and save this `run_worker.sh` script in it.
+```bash
+#!/usr/bin/env sh
+
+docker compose --version >/dev/null || (echo "Docker compose not installed"; exit 1)
+
+export UID=$(id -u)
+export GID=$(id -g)
+
+cat <<EOF > docker-compose.yml
 version: "3.8"
 
 services:
@@ -121,6 +129,7 @@ services:
       KEY_PATH: /app/data/key
     volumes:
       - ./:/app/data
+    user: "${UID}:${GID}"
     ports:
       - "${LISTEN_PORT:-12345}:12345"
 
@@ -137,10 +146,14 @@ services:
       AWS_S3_ENDPOINT: https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
       AWS_REGION: auto
     volumes:
-      - ./data:/app/data
+      - ./:/app/data
+    user: "${UID}:${GID}"
+EOF
+
+exec docker compose "$@"
 ```
 
-2. Run `docker compose up -d` to start the node. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
+2. Make the script executable and run `./run_worker.sh up -d` to start the node. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
 
 3. Inspect logs of the `rpc_node` container and copy your peer ID.
 ```
