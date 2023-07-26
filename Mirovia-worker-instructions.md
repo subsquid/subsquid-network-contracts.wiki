@@ -5,7 +5,8 @@ Worker installation instructions
 To run a single worker you need:
 
 * 4 vCPU
-* 1 TB SSD 
+* 8GB RAM
+* 1TB SSD 
 * public IP and one port open for incoming TCP traffic (default is 12345, but can be changed)
 * `100_000` `tSQD` tokens
 * Some `AGOR` (Arbitrum Goerli) 
