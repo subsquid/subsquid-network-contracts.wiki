@@ -166,6 +166,8 @@ exec docker compose "$@"
 
 2. Make the script executable and run `./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
 
+    ⚠️ **Note:** The network key for your worker will be generated on the first run and stored in the current working directory. Please make sure the generated file (named `key`) is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
+
 3. Inspect logs of the `rpc_node` container and copy your peer ID.
 ```
 rpc_node-1  | 2023-07-21T10:06:30.755Z INFO  [subsquid_network_transport::transport] Local peer ID: <THIS IS WHAT YOU NEED TO COPY>
