@@ -99,7 +99,7 @@ nohup python -m etha.worker.p2p \
 #### Prerequisites
 * Docker engine (tested with version 24.0.4)
 * Docker compose (tested with version 2.19.1)
-* 500 GiB of free disk space
+* 1 TB of free disk space
 * public IP and one port open for incoming TCP traffic (default is 12345, but can be changed)
 
 #### Steps
@@ -110,8 +110,19 @@ nohup python -m etha.worker.p2p \
 
 docker compose --version >/dev/null || (echo "Docker compose not installed"; exit 1)
 
-export USER_ID=$(id -u)
-export GROUP_ID=$(id -g)
+if [ ! -d "$1" ]
+then
+    echo "Provided data directory ($1) does not exist. Usage: $0 <DATA_DIR> <DOCKER_COMPOSE_ARGS>"
+    exit 1
+fi
+
+# Get absolute path
+DATA_DIR="$(cd "$(dirname -- "$1")" >/dev/null; pwd -P)/$(basename -- "$1")"
+echo "Using data dir $DATA_DIR"
+shift
+
+export UID=$(id -u)
+export GID=$(id -g)
 
 cat <<EOF > docker-compose.yml
 version: "3.8"
@@ -129,7 +140,7 @@ services:
       KEY_PATH: /app/data/key
     volumes:
       - ./:/app/data
-    user: "${USER_ID}:${GROUP_ID}"
+    user: "${UID}:${GID}"
     ports:
       - "${LISTEN_PORT:-12345}:12345"
 
@@ -146,14 +157,14 @@ services:
       AWS_S3_ENDPOINT: https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
       AWS_REGION: auto
     volumes:
-      - ./:/app/data
-    user: "${USER_ID}:${GROUP_ID}"
+      - ${DATA_DIR}:/app/data
+    user: "${UID}:${GID}"
 EOF
 
 exec docker compose "$@"
 ```
 
-2. Make the script executable and run `./run_worker.sh up -d` to start the node. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
+2. Make the script executable and run `./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
 
 3. Inspect logs of the `rpc_node` container and copy your peer ID.
 ```
