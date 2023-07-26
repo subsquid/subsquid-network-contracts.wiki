@@ -1,5 +1,16 @@
 Worker installation instructions
 ================================
+## Requirements
+
+To run a single worker you need:
+
+* 4 vCPU
+* 1 TB SSD 
+* public IP and one port open for incoming TCP traffic (default is 12345, but can be changed)
+* `100_000` `tSQD` tokens
+* Some `AGOR` (Arbitrum Goerli) 
+
+A single account can register multiple workers
 
 ## Building from sources
 
@@ -99,8 +110,6 @@ nohup python -m etha.worker.p2p \
 #### Prerequisites
 * Docker engine (tested with version 24.0.4)
 * Docker compose (tested with version 2.19.1)
-* 1 TB of free disk space
-* public IP and one port open for incoming TCP traffic (default is 12345, but can be changed)
 
 #### Steps
 
