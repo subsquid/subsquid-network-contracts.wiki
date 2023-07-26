@@ -183,7 +183,7 @@ exec docker compose "$@"
 rpc_node-1  | 2023-07-21T10:06:30.755Z INFO  [subsquid_network_transport::transport] Local peer ID: <THIS IS WHAT YOU NEED TO COPY>
 ```
 
-4. Get some tSQD and register your peer ID on chain.
+4. Get `100_000` tSQD and some `AGOR` and register your peer ID on chain.
 ```
 docker run subsquid/worker-registration:mirovia <PEER_ID> <WALLET_PRIVATE_KEY>
 ```
