@@ -31,12 +31,12 @@ cargo build --release --features rpc --bin node
 ```
 
 
-3. Create a new Python virtual env and install the worker package.
+3. Create a new Python virtual env and install the worker package. Use the same GITHUB_TOKEN as on the previous step.
 
 ```bash
 python3.11 -m venv env
 . env/bin/activate
-pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://<YOUR_GITHUB_TOKEN>@github.com/subsquid/archive.py.git"
+pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git"
 ```
 
 
