@@ -22,11 +22,10 @@ apt install python3.11 python3.11-venv gcc protobuf-compiler
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-2. Clone & build network node.  
-We recommend using GitHub tokens for downloading sources. You can generate it [here](https://github.com/settings/tokens).
+2. Clone & build network node.  Ask @DJVL1 on Telegram for an access token
 
 ```bash
-git clone https://<YOUR_GITHUB_TOKEN>@github.com/subsquid/subsquid-network.git
+git clone https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
 cd subsquid-network/transport
 cargo build --release --features rpc --bin node
 ```
