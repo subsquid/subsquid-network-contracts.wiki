@@ -11,7 +11,95 @@ To run a single worker you need:
 * `100_000` `tSQD` tokens
 * Some `AGOR` (Arbitrum Goerli) 
 
-A single account can register multiple workers
+A single account can register multiple workers.
+
+There are two options two run the worker:
+1. using Docker,
+2. from sources.
+
+Please refer to the appropriate section for further instructions.
+
+## Running using Docker
+
+#### Prerequisites
+* Docker engine (tested with version 24.0.4)
+* Docker compose (tested with version 2.19.1)
+
+#### Steps
+
+1. Create a new directory and save this `run_worker.sh` script in it.
+```bash
+#!/usr/bin/env sh
+
+docker compose --version >/dev/null || (echo "Docker compose not installed"; exit 1)
+
+if [ ! -d "$1" ]
+then
+    echo "Provided data directory ($1) does not exist. Usage: $0 <DATA_DIR> <DOCKER_COMPOSE_ARGS>"
+    exit 1
+fi
+
+# Get absolute path
+DATA_DIR="$(cd "$(dirname -- "$1")" >/dev/null; pwd -P)/$(basename -- "$1")"
+echo "Using data dir $DATA_DIR"
+shift
+
+export USER_ID=$(id -u)
+export GROUP_ID=$(id -g)
+
+cat <<EOF > docker-compose.yml
+version: "3.8"
+
+services:
+
+  rpc_node:
+    image: subsquid/rpc-node:mirovia
+    environment:
+      P2P_LISTEN_ADDR: /ip4/0.0.0.0/tcp/12345
+      RPC_LISTEN_ADDR: 0.0.0.0:50051
+      BOOT_NODES: >
+        12D3KooWSRvKpvNbsrGbLXGFZV7GYdcrYNh4W2nipwHHMYikzV58 /dns4/testnet.subsquid.io/tcp/22345,
+        12D3KooWQC9tPzj2ShLn39RFHS5SGbvbP2pEd7bJ61kSW2LwxGSB /dns4/testnet.subsquid.io/tcp/22346
+      KEY_PATH: /app/data/key
+    volumes:
+      - ./:/app/data
+    user: "${USER_ID}:${GROUP_ID}"
+    ports:
+      - "${LISTEN_PORT:-12345}:12345"
+
+  worker:
+    depends_on:
+      rpc_node:
+        condition: service_healthy
+    image: subsquid/p2p-worker:mirovia
+    environment:
+      PROXY_ADDR: rpc_node:50051
+      SCHEDULER_ID: 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU
+      AWS_ACCESS_KEY_ID: 66dfc7705583f6fd9520947ac10d7e9f
+      AWS_SECRET_ACCESS_KEY: a68fdd7253232e30720a4c125f35a81bd495664a154b1643b5f5d4a4a5280a4f
+      AWS_S3_ENDPOINT: https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
+      AWS_REGION: auto
+    volumes:
+      - ${DATA_DIR}:/app/data
+    user: "${USER_ID}:${GROUP_ID}"
+EOF
+
+exec docker compose "$@"
+```
+
+2. Make the script executable and run `./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
+
+    ⚠️ **Note:** The network key for your worker will be generated on the first run and stored in the current working directory. Please make sure the generated file (named `key`) is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
+
+3. Inspect logs of the `rpc_node` container and copy your peer ID.
+```
+rpc_node-1  | 2023-07-21T10:06:30.755Z INFO  [subsquid_network_transport::transport] Local peer ID: <THIS IS WHAT YOU NEED TO COPY>
+```
+
+4. Get `100_000` tSQD and some `AGOR` and register your peer ID on chain.
+```
+docker run subsquid/worker-registration:mirovia <PEER_ID> <WALLET_PRIVATE_KEY>
+```
 
 ## Building from sources
 
@@ -44,7 +132,7 @@ pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@gith
 
 ```bash
 nohup cargo run --release --features rpc --bin node -- \
-    --listen /ip4/0.0.0.0/tcp/12345 \
+    --p2p-listen-addr /ip4/0.0.0.0/tcp/12345 \
     --key </path/where/you/want/to/store/your/network/key> \
     --boot-nodes '12D3KooWSRvKpvNbsrGbLXGFZV7GYdcrYNh4W2nipwHHMYikzV58 /dns4/testnet.subsquid.io/tcp/22345' \
     --boot-nodes '12D3KooWQC9tPzj2ShLn39RFHS5SGbvbP2pEd7bJ61kSW2LwxGSB /dns4/testnet.subsquid.io/tcp/22346' \
@@ -99,90 +187,8 @@ source .s3-access
 
 ```bash
 nohup python -m etha.worker.p2p \
-    --router-id 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU \
+    --scheduler-id 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU \
     --data-dir </path/where/you/want/to/store/downloaded/data> \
     --proxy localhost:50051 \
     > worker.log 2>&1 &
-```
-
-## Running using Docker
-
-#### Prerequisites
-* Docker engine (tested with version 24.0.4)
-* Docker compose (tested with version 2.19.1)
-
-#### Steps
-
-1. Create a new directory and save this `run_worker.sh` script in it.
-```bash
-#!/usr/bin/env sh
-
-docker compose --version >/dev/null || (echo "Docker compose not installed"; exit 1)
-
-if [ ! -d "$1" ]
-then
-    echo "Provided data directory ($1) does not exist. Usage: $0 <DATA_DIR> <DOCKER_COMPOSE_ARGS>"
-    exit 1
-fi
-
-# Get absolute path
-DATA_DIR="$(cd "$(dirname -- "$1")" >/dev/null; pwd -P)/$(basename -- "$1")"
-echo "Using data dir $DATA_DIR"
-shift
-
-export UID=$(id -u)
-export GID=$(id -g)
-
-cat <<EOF > docker-compose.yml
-version: "3.8"
-
-services:
-
-  rpc_node:
-    image: subsquid/rpc-node:mirovia
-    environment:
-      P2P_LISTEN_ADDR: /ip4/0.0.0.0/tcp/12345
-      RPC_LISTEN_ADDR: 0.0.0.0:50051
-      BOOT_NODES: >
-        12D3KooWSRvKpvNbsrGbLXGFZV7GYdcrYNh4W2nipwHHMYikzV58 /dns4/testnet.subsquid.io/tcp/22345,
-        12D3KooWQC9tPzj2ShLn39RFHS5SGbvbP2pEd7bJ61kSW2LwxGSB /dns4/testnet.subsquid.io/tcp/22346
-      KEY_PATH: /app/data/key
-    volumes:
-      - ./:/app/data
-    user: "${UID}:${GID}"
-    ports:
-      - "${LISTEN_PORT:-12345}:12345"
-
-  worker:
-    depends_on:
-      rpc_node:
-        condition: service_healthy
-    image: subsquid/p2p-worker:mirovia
-    environment:
-      PROXY_ADDR: rpc_node:50051
-      SCHEDULER_ID: 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU
-      AWS_ACCESS_KEY_ID: 66dfc7705583f6fd9520947ac10d7e9f
-      AWS_SECRET_ACCESS_KEY: a68fdd7253232e30720a4c125f35a81bd495664a154b1643b5f5d4a4a5280a4f
-      AWS_S3_ENDPOINT: https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
-      AWS_REGION: auto
-    volumes:
-      - ${DATA_DIR}:/app/data
-    user: "${UID}:${GID}"
-EOF
-
-exec docker compose "$@"
-```
-
-2. Make the script executable and run `./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
-
-    ⚠️ **Note:** The network key for your worker will be generated on the first run and stored in the current working directory. Please make sure the generated file (named `key`) is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
-
-3. Inspect logs of the `rpc_node` container and copy your peer ID.
-```
-rpc_node-1  | 2023-07-21T10:06:30.755Z INFO  [subsquid_network_transport::transport] Local peer ID: <THIS IS WHAT YOU NEED TO COPY>
-```
-
-4. Get `100_000` tSQD and some `AGOR` and register your peer ID on chain.
-```
-docker run subsquid/worker-registration:mirovia <PEER_ID> <WALLET_PRIVATE_KEY>
 ```
