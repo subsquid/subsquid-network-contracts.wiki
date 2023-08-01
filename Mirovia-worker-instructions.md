@@ -101,6 +101,8 @@ rpc_node-1  | 2023-07-21T10:06:30.755Z INFO  [subsquid_network_transport::transp
 docker run subsquid/worker-registration:mirovia <PEER_ID> <WALLET_PRIVATE_KEY>
 ```
 
+5. Check the container statuses with `docker contrainer ls`. Check the worker logs using `docker logs -f worker-1`. After some time the worker should output the downloaded data chunks. See [Docker docs](https://docs.docker.com/engine/reference/commandline/logs/) for a reference of Docker commands.
+
 ## Building from sources
 
 1. Install prerequisites (Python, Rust, Protobuf).
