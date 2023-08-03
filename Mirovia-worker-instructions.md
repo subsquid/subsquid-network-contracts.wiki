@@ -50,6 +50,14 @@ Yes, copy the key file (located in the `key` file located at `KEY_PATH`) to the 
 
 This is normal. Wait for a few minutes and the logs should show the incoming data being downloaded.
 
+### Should I build it from source or run with Docker?
+
+Docker is easier to setup. We recommend building from sources only to experienced Linux/Unix users.
+
+### Which Linux distro is recommended?
+
+We recommend Ubuntu 22.04 LTS
+
 ## Running using Docker
 
 #### Prerequisites
