@@ -52,7 +52,7 @@ This is normal. Wait for a few minutes and the logs should show the incoming dat
 
 ### Should I build it from source or run with Docker?
 
-Docker is easier to setup. We recommend building from sources only to experienced Linux/Unix users.
+Docker is easier to setup. Building from sources is suitable only to experienced Linux/Unix users.
 
 ### Which Linux distro is recommended?
 
