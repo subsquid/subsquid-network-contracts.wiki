@@ -19,6 +19,37 @@ There are two options two run the worker:
 
 Please refer to the appropriate section for further instructions.
 
+## FAQ
+
+### Where do I find PEER_ID ?
+
+PeerID is the first line in the worker log output. For docker setup, check the container `docker contrainer ls` and inspect the 
+`rpc_node` container logs with `docker logs -f <rpc_node_container_id>`
+
+If you install from service, check `network.log` file to where the logs are written.
+
+In both cases, the log line you are looking for should look like this
+
+```
+INFO  [subsquid_network_transport::transport] Local peer ID: <THIS IS WHAT YOU NEED TO COPY>
+```
+
+### How do I get `tSQD` tokens ?
+
+DM @DJVL1 on Telegram
+
+### I see `Insufficient peers...` error in the worker logs
+
+Just ignore it
+
+### Can I move my worker to another server
+
+Yes, copy the key file (located in the `key` file located at `KEY_PATH`) to the new working directory before starting. You don't need to re-register your worker
+
+### I have just started my worker but see no logs
+
+This is normal. Wait for a few minutes and the logs should show the incoming data being downloaded.
+
 ## Running using Docker
 
 #### Prerequisites
