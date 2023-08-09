@@ -96,7 +96,8 @@ The Reward Manager accesses the logs, calculates the rewards and submits a claim
 
 The Validator listens to the logs of the executed queries and randomly resubmits the queries to validate the response. If the original query response was different from the majority of the responses, a claim is submitted on-chain. An open claim goes through the arbitration process, initially resolved by Subsquid Labs GmbH. At a later phase, the arbitration will be automated by re-evaluating the query in an SGX environment. 
 
-![image](https://user-images.githubusercontent.com/8627422/255989050-e9506f20-3b8e-4b55-9224-9c06de41d345.png)
+![image](https://github.com/subsquid/subsquid-network-contracts/assets/8627422/12f6c1ca-b03d-4704-8ad3-e3e0b2bd9d05)
+
 
 ## SQD Token
 
