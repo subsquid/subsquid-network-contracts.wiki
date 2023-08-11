@@ -16,23 +16,23 @@ This shift towards the appchain design necessitates a complete transformation of
 5. Integration with aggregators (e.g. DefiLlama)
 6. Integration with analytics tools (e.g. Dune Analytics)
 
-The initial element, RPC for submitting transactions, is the only component that demands a (non-archival) node infrastructure. Elements 2 through 6 rely entirely on read-only data. Unfortunately, extracting historical on-chain data, event logs, and replaying transactions can account for up to 95% of the total infrastructure costs that needs to be paid by third-party integrators. As a result, only popular chains become economically viable for integration, resulting in smaller, less popular chains subsidizing a full suite of services just to launch a minimal viable product. For reference, the price of running a single dedicated RPC node starts at 500$/mo. This means that running a healthy network of 20 nodes requires an expenditure of 10,000$ at a minimum. An explorer integration starts at 15,000$/mo. 
+The initial element, RPC for submitting transactions, is the only component that demands a (non-archival) node infrastructure. Elements 2 through 6 rely entirely on read-only data. Unfortunately, extracting historical on-chain data, event logs, and replaying transactions can account for up to 95% of the total infrastructure costs that needs to be paid by third-party integrators. As a result, only popular chains become economically viable for integration, resulting in smaller, less popular chains subsidizing a full suite of services just to launch a minimal viable product. For reference, the price of running a single dedicated RPC node starts at 500$/mo. This means that running a healthy network of 20 nodes requires an expenditure of $10,000 at a minimum. An explorer integration starts at $15,000/mo. 
 
-The Subsquid Network seeks to democratize data access, regardless of scale. State-of-the art data compression and lightweight quering engine based on local DuckDB enables very cost-efficient access to on-chain data even at a petabyte scale combined. Thus, the business model of offering the data for free to consumers while charging a fixed subscription fees to the chains providing the data becomes viable. 
+The Subsquid Network seeks to democratize data access, regardless of scale. State-of-the art data compression and lightweight quering engine based on local DuckDB enables very cost-efficient access to on-chain data even at a petabyte scale combined. Thus, the business model of offering the data for free to consumers while charging fixed subscription fees to the chains providing the data becomes viable. 
 
-At the future stages, an on-chain Spotify-like subscription model will be introduced. Premium users will be able to acess additional data-sets and the subscription fees will be funneled to reward third-party data-providers. For example, a high-quality data can be provided by Chainlink oracle providers. 
+At future stages, an on-chain Spotify-like subscription model will be introduced. Premium users will be able to access additional datasets and subscription fees will be funneled to reward third-party data-providers. For example, high-quality data could be provided by Chainlink oracle providers. 
 
-For data providers (e.g. app chains) onboarding to the Subsquid Network lowers by up to 90%[2] the infrastructure costs for data-heavy integrations:
+For data providers (e.g. appchains) onboarding to the Subsquid Network lowers by up to 90%[2] the infrastructure costs for data-heavy integrations, such as:
 
 - indexers
 - explorers
-- analytic paltforms and multi-chain aggregators
+- analytic platforms and multi-chain aggregators
 - real-time APIs
 - dApp backends
 
 ## Design Overview
 
-The Subsquid Network assumes the following actors:
+The Subsquid Network assumes the participation of the following actors:
 
 - Data Providers
 - Workers 
@@ -44,17 +44,17 @@ The Subsquid Network assumes the following actors:
 
 ### Data Providers
 
-Data Providers produce data to be served by the Subsquid Network. Currently, the focus is on chain-data, and the data providers are chains. Currently, only EVM- and Substrate-based chains are supported, with the plans to support Cosmos-based chains and Solana.
+Data Providers produce data to be served by Subsquid Network. Currently, the focus is on on-chain data, and the data providers are chains. Currently, only EVM- and Substrate-based chains are supported, while plans exist to support Cosmos chains and Solana.
 
-The data providers are responsible for the data quality and that the data is provided in a timely manner. During the bootstrap phase, Subsquid Labs GmbH acts a sole data provider for the Subsquid Network, acting as a proxy for the chains from which the data ingested block-by-block. The ingested data is validated by comparing the hashes, split into small compressed chunks and saved into a persistent storage, from which the chunks are randomly distributed among the workers.
+Data providers are responsible for ensuring the quality of data and that the it is provided in a timely manner. During the bootstrap phase, Subsquid Labs GmbH acts as the sole data provider for the Subsquid Network, serving as a proxy for the chains from which the data is ingested block-by-block. The ingested data is validated by comparing the hashes, split into small compressed chunks and saved into persistent storage, from which the chunks are randomly distributed between the workers.
 
 ![image](https://user-images.githubusercontent.com/8627422/255241118-9ba68865-c088-42ac-a01b-f961d1ed564b.png)
 
 The metadata is saved on-chain and is updated by the data provider each time a new piece of the data is uploaded. The metadata describes the schema, the data layout, the reserved storage and the desired replication factor to be accomodated by the network. The metadata structure is presented in an Appendix
 
-The data provider is incentivized to provided consistent and valid data, and it is the data provider responsibility to make the data available in the persistent storage. At the bootstrap phase, the persistent storage used by the Subsquid Labs is an s3 compatible service with back-ups pinned to IPFS. As the network matures, more data providers and storage options will be supported, with the data providers vetted by the on-chain governance and known identities. 
+The data provider is incentivized to provided consistent and valid data, and it is the data provider's responsibility to make the data available in the persistent storage. At the bootstrap phase, the persistent storage used by Subsquid Labs is an S3 compatible service with backups pinned to IPFS. As the network matures, more data providers and storage options will be supported, with the data providers vetted by on-chain governance and known identities. 
 
-The data providers pay on-chain subscription fees to the network to make the data available and served by the workers. The fees are collected into the Subsquid Network treasury. 
+Data providers pay on-chain subscription fees to the network to make data available and to have it served by workers. These fees are are sent to the Subsquid Network treasury. 
 
 ### Scheduler
 
