@@ -5,18 +5,18 @@
 
 According to [1], the number of active users engaging with decentralized applications (dApps) has now surpassed 10 million, solidifying Web3's value proposition as a permissionless backend operating on public blockchains. The permissionless nature of Web3 enables developers to seamlessly integrate existing smart contracts, thereby constructing increasingly intricate applications in a LEGO-like building process.
 
-However, Ethereum's limited block space and transaction throughput have emerged as a significant bottleneck. A promising solution for scalability, initially spearheaded by Polkadot and Cosmos, involves migrating escalating application logic into a distinct chain. This strategy, coined the "app-chain thesis", has since been validated, with all major EVM chains, including Binance Chain, Polygon, Arbitrum, Optimism, Avalanche, and ZK Rollups, now developing tools to launch applications on a dedicated chain. Presently, hundreds of standalone and rollup-based chains exist, and if this trend continues, we can anticipate an exponential growth into the tens of thousands of app chains in the Web3 space.
+However, Ethereum's limited block space and transaction throughput have emerged as a significant bottleneck. A promising solution for scalability, initially spearheaded by Polkadot and Cosmos, involves migrating escalating application logic into a distinct chain. This strategy, coined the "appchain thesis", has since been validated, with all major EVM chains, including Polygon, Arbitrum, Optimism, Avalanche, and BNB Chain now developing tools to launch applications on a dedicated chain. Presently, hundreds of standalone and rollup-based chains exist, and if this trend continues, we can anticipate exponential growth of app chains in the Web3 space into the tens of thousands.
 
-This shift towards the app-chain design necessitates a complete transformation of the infrastructure stack. At the bare minimum, an app chain requires:
+This shift towards the appchain design necessitates a complete transformation of the infrastructure stack. At the bare minimum, an app chain requires:
 
 1. RPC infrastructure to manage user data
 2. An indexing/caching layer to present app data
-3. Integration with popular wallets (e.g., Metamask, Zerion)
-4. A Block Explorer (e.g., Etherscan, Avascan, Calamar.app)
-5. Integration with aggregators (e.g., DeFi Lama)
-6. Integration with analytics tools (e.g., Dune Analytics)
+3. Integration with popular wallets (e.g. Metamask, Zerion)
+4. A block explorer (e.g. Etherscan, Avascan, Calamar.app)
+5. Integration with aggregators (e.g. DefiLlama)
+6. Integration with analytics tools (e.g. Dune Analytics)
 
-The initial element, RPC for submitting transactions, is the only component that demands a (non-archival) node infrastructure. Elements 2 through 6 rely entirely on read-only data. Unfortunately, extracting historical on-chain data, event logs, and replaying transactions can account for up to 95% of the total infrastructure costs, paid by third-party integrators. This leads to a negative impact, as only the popular chains become economically viable for integration, resulting in smaller, less popular chains subsidizing a full suite of services just to launch a minimal viable product. For reference, a single dedicated RPC node starts from 500$/mo, so running a healthy network of 20 nodes requires capex of 10_000$ at a minimum. An explorer integration starts from 15_000$/mo. 
+The initial element, RPC for submitting transactions, is the only component that demands a (non-archival) node infrastructure. Elements 2 through 6 rely entirely on read-only data. Unfortunately, extracting historical on-chain data, event logs, and replaying transactions can account for up to 95% of the total infrastructure costs that needs to be paid by third-party integrators. As a result, only popular chains become economically viable for integration, resulting in smaller, less popular chains subsidizing a full suite of services just to launch a minimal viable product. For reference, the price of running a single dedicated RPC node starts at 500$/mo. This means that running a healthy network of 20 nodes requires an expenditure of 10,000$ at a minimum. An explorer integration starts at 15,000$/mo. 
 
 The Subsquid Network seeks to democratize data access, regardless of scale. State-of-the art data compression and lightweight quering engine based on local DuckDB enables very cost-efficient access to on-chain data even at a petabyte scale combined. Thus, the business model of offering the data for free to consumers while charging a fixed subscription fees to the chains providing the data becomes viable. 
 
