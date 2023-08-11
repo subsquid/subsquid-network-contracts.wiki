@@ -103,14 +103,14 @@ The Validator listens to the logs of the executed queries and randomly resubmits
 
 SQD is an ERC20 token that powers the Subsquid Network. It has the following functions:
 
-- Rewards payments. The worker nodes receive rewards in SQD for contributing the compute and storage resources to the network
-- Work token. An SQD bond is required to join the network as worker and be eligible for rewards
-- Delegation. SQD token holders may delegate tokens to signal for reliable workers and share the rewards
-- Governance. SQD holders vote on the desicions critical to the protocol, in partical on the inflation rate after the bootsrapping period and the treasury management. 
+- Rewards payments: The worker nodes receive rewards in SQD for contributing the compute and storage resources to the network.
+- Work token: An SQD bond is required to join the network as a worker and be eligible for rewards.
+- Delegation: SQD token holders may delegate tokens to signal for reliable workers and a share of the rewards
+- Governance: SQD holders vote on decisions critical to the protocol, in particular on the inflation rate after the bootsrapping period and treasury management. 
 
-The SQD token to accrue additional utility with the introduction of premium datasets:
-- SQD can be staked for a premium dataset. Thus, premium datasets will receive discounted (or fully rebated) network fees for serving the data, while the stakers will share the query fee revenues
-- SQD staking will enable discounted query fees for premium dataset consumers
+The SQD token will accrue additional utility with the introduction of premium datasets:
+- SQD can be staked for a premium dataset. Thus, premium datasets will receive discounted (or fully rebated) network fees for serving the data, while stakers will share the query fee revenues.
+- SQD staking will enable discounted query fees for premium dataset consumers.
 
 ## Appendix I -- Metadata
 
