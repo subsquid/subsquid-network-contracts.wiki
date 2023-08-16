@@ -101,16 +101,23 @@ The Validator listens to the logs of the executed queries and randomly resubmits
 
 ## SQD Token
 
-SQD is an ERC20 token that powers the Subsquid Network. It has the following functions:
+SQD is an ERC20 token that powers Subsquid Network. It has the following functions:
 
-- Rewards payments: The worker nodes receive rewards in SQD for contributing the compute and storage resources to the network.
-- Work token: An SQD bond is required to join the network as a worker and be eligible for rewards.
-- Delegation: SQD token holders may delegate tokens to signal for reliable workers and a share of the rewards
-- Governance: SQD holders vote on decisions critical to the protocol, in particular on the inflation rate after the bootsrapping period and treasury management. 
+Functionalities:
 
-The SQD token will accrue additional utility with the introduction of premium datasets:
-- SQD can be staked for a premium dataset. Thus, premium datasets will receive discounted (or fully rebated) network fees for serving the data, while stakers will share the query fee revenues.
-- SQD staking will enable discounted query fees for premium dataset consumers.
+1) Payment: serving as a means of payment for the payment of the fees to the nodes (workers)
+running the required data pipelines of the Subsquid Protocol and the other workers serving the
+API requests.
+
+2) Utility/work: (a) bonding to join the network and running a node as a worker for data pipelines
+and serving API requests of the Subsquid Protocol requires staking of SQD tokens; and later
+(b) the possibility to stake to access premium datasets and receive discounts on them.
+
+3) Delegation: delegated staking for the benefit of the node operator (worker) or the workers of
+the Subsquid Protocol against a share of the fees earned by such node or worker.
+
+The governance of the Subsquid Protocol may be handed over in the future to a decentralized autonomous organization (Subsquid DAO) that then governs the further development of the Subsquid Protocol. Subsquid may determine the SQD tokens as means of voting for the Subsquid DAO.
+
 
 ## Appendix I -- Metadata
 
