@@ -101,9 +101,7 @@ The Validator listens to the logs of the executed queries and randomly resubmits
 
 ## SQD Token
 
-SQD is an ERC20 token that powers Subsquid Network. It has the following functions:
-
-Functionalities:
+SQD is an ERC20 token that powers Subsquid Network. It has the following functionalities:
 
 1) Payment: serving as a means of payment for the payment of the fees to the nodes (workers)
 running the required data pipelines of the Subsquid Protocol and the other workers serving the
