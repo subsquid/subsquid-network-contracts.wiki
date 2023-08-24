@@ -154,7 +154,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 2. Clone & build network node.  Ask @DJVL1 on Telegram for an access token
 
 ```bash
-git clone https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
+git clone --branch mirovia https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
 cd subsquid-network/transport
 cargo build --release --features rpc --bin node
 ```
@@ -165,7 +165,7 @@ cargo build --release --features rpc --bin node
 ```bash
 python3.11 -m venv env
 . env/bin/activate
-pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git"
+pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@mirovia"
 ```
 
 
