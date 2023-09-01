@@ -22,3 +22,5 @@ For worker nodes built from sources, replace GITHUB_TOKEN with the token publish
 ```
 pip install --upgrade --force-reinstall "subsquid-eth-archive[p2p-worker] @git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@mirovia"
 ```
+
+Aferwards, restart the worker. We recommend running the worker as a `systemd` service.
