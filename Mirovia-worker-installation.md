@@ -227,7 +227,7 @@ source .s3-access
 7. Run the worker process (in the console where you have your virtualenv active). You may run it with `systemd` instead of `nohup` to tolerate server restarts.
 
 ```bash
-nohup python -m etha.worker.p2p \
+nohup python -m sqa.worker.p2p \
     --scheduler-id 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU \
     --data-dir </path/where/you/want/to/store/downloaded/data> \
     --proxy localhost:50051 \
