@@ -118,6 +118,7 @@ services:
       AWS_SECRET_ACCESS_KEY: a68fdd7253232e30720a4c125f35a81bd495664a154b1643b5f5d4a4a5280a4f
       AWS_S3_ENDPOINT: https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
       AWS_REGION: auto
+      SENTRY_DSN: https://3d427b41736042ae85010ec2dc864f05@o1149243.ingest.sentry.io/4505589334081536
     volumes:
       - ${DATA_DIR}:/app/data
     user: "${USER_ID}:${GROUP_ID}"
@@ -211,7 +212,7 @@ npm i -g subsquid-network
 RPC_PROVIDER_URL=https://arbitrum-goerli.public.blastapi.io NETWORK_NAME=arbitrum-goerli npx subsquid-network-register <peerID> <wallet key>
 ```
 
-6. Setup read data access credentials via env variables:
+6. Setup read data access credentials & sentry via env variables:
 
 ```bash
 cat <<EOF > .s3-access
@@ -219,6 +220,7 @@ export AWS_ACCESS_KEY_ID=66dfc7705583f6fd9520947ac10d7e9f
 export AWS_SECRET_ACCESS_KEY=a68fdd7253232e30720a4c125f35a81bd495664a154b1643b5f5d4a4a5280a4f
 export AWS_S3_ENDPOINT=https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
 export AWS_REGION=auto
+export SENTRY_DSN=https://3d427b41736042ae85010ec2dc864f05@o1149243.ingest.sentry.io/4505589334081536
 EOF
 
 source .s3-access
