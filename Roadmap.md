@@ -14,7 +14,7 @@
 
 ## Panthalassa testnet
 
-[Oct - Dec 2023]
+[Dec 2023]
 
 - Worker on-chain rewards
 - Delegation to workers
