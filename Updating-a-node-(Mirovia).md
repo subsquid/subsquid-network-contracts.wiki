@@ -10,7 +10,7 @@ For workers run with docker, the update is straightforward:
 
 ```
 docker pull subsquid/p2p-worker:mirovia
-docker compose restart worker 
+docker compose up -d --force-recreate worker
 ```
 
 ## Sources
