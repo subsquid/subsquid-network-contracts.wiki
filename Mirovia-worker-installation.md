@@ -58,6 +58,10 @@ Docker is easier to setup. Building from sources is suitable only for experience
 
 We recommend Ubuntu 22.04 LTS
 
+### I see `error from daemon in stream: Error grabbing logs`
+
+This is a docker issue, not a problem with the worker. Look at [this GitHub issue](https://github.com/docker/for-linux/issues/140) and [this Stackoverflow thread](https://stackoverflow.com/questions/46843711/docker-error-grabbing-logs-invalid-character-x00-looking-for-beginning-of-v) for more context.
+
 ## Running using Docker
 
 #### Prerequisites
