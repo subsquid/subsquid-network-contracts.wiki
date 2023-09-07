@@ -62,6 +62,10 @@ We recommend Ubuntu 22.04 LTS
 
 This is a docker issue, not a problem with the worker. Look at [this GitHub issue](https://github.com/docker/for-linux/issues/140) and [this Stackoverflow thread](https://stackoverflow.com/questions/46843711/docker-error-grabbing-logs-invalid-character-x00-looking-for-beginning-of-v) for more context.
 
+### How do I check if my worker is up-to-date and runnning?
+
+Copy your peer ID, and look for an entry on [this page](https://scheduler.testnet.subsquid.io/workers/pings). If the last ping timestamp is <1 minute ago, and the listed version is recent, you should be good. Alternatively, you can use [this Python script](https://gist.github.com/Wiezzel/6e7577ee439b055a28d6980b0a217aa4).
+
 ## Running using Docker
 
 #### Prerequisites
