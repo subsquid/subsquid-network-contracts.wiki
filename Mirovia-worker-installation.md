@@ -178,7 +178,7 @@ pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@gith
 ```
 
 
-4. Run the network node (assuming you are in the `subsquid-network/transport` directory). The command below uses `nohup`, you may also consider running it with `systemd`. The keyfile will be created at the provided path. The libp2p port, specified by the `--listen` flag, should be open (in the reference command below the node listens on `12345`):
+4. Run the network node (assuming you are in the `subsquid-network/transport` directory). The command below uses `nohup`, you may also consider running it with `systemd`. The keyfile will be created at the provided path. The libp2p address and port, specified by the `--p2p-listen-addr` flag, should be open (in the reference command below the node listens on `12345`):
 
 ```bash
 nohup cargo run --release --features rpc --bin node -- \
