@@ -7,6 +7,7 @@ To run a single worker you need:
 * 4 vCPU
 * 8GB RAM
 * 1TB SSD 
+* Stable 24/7 connection, 1Gbit min
 * public IP and one port open for incoming TCP traffic (default is 12345, but can be changed)
 * `100_000` `tSQD` tokens
 * Some `AGOR` (Arbitrum Goerli) 
