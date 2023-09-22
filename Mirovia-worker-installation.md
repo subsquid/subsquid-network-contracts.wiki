@@ -103,7 +103,7 @@ services:
   rpc_node:
     image: subsquid/rpc-node:mirovia
     environment:
-      P2P_LISTEN_ADDR: /ip4/0.0.0.0/tcp/12345
+      P2P_LISTEN_ADDR: /ip4/0.0.0.0/tcp/${LISTEN_PORT:-12345}
       RPC_LISTEN_ADDR: 0.0.0.0:50051
       BOOT_NODES: >
         12D3KooWSRvKpvNbsrGbLXGFZV7GYdcrYNh4W2nipwHHMYikzV58 /dns4/testnet.subsquid.io/tcp/22345,
@@ -113,7 +113,7 @@ services:
       - ./:/app/data
     user: "${USER_ID}:${GROUP_ID}"
     ports:
-      - "${LISTEN_PORT:-12345}:12345"
+      - "${LISTEN_PORT:-12345}:${LISTEN_PORT:-12345}"
 
   worker:
     depends_on:
