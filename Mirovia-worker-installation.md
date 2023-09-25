@@ -55,6 +55,10 @@ This is normal. Wait for a few minutes and the logs should show the incoming dat
 
 Docker is easier to setup. Building from sources is suitable only for experienced Linux/Unix users.
 
+### How do I check that my worker is updated to the latest version?
+
+Check the [pings endpoint](https://scheduler.testnet.subsquid.io/workers/pings) and locate the version by the PeerID
+
 ### Which Linux distro is recommended?
 
 We recommend Ubuntu 22.04 LTS
