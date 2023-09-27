@@ -1,4 +1,4 @@
-Worker installation instructions
+1.  Worker installation instructions
 ================================
 ## Requirements
 
@@ -37,7 +37,7 @@ INFO  [subsquid_network_transport::transport] Local peer ID: <THIS IS WHAT YOU N
 
 ### How do I get `tSQD` tokens ?
 
-DM @DJVL1 on Telegram
+Fill the form and follow the emails and announcements. 
 
 ### I see `Insufficient peers...` error in the worker logs
 
