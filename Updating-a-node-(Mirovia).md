@@ -2,7 +2,7 @@
 
 It is crucial to run the most-up-date release on a worker node. Otherwise, there is a risk that the worker is excluded from serving queries and thus will get less rewards or no rewards at all.
 
-**Current Mirovia release: 0.1.2**
+**Current Mirovia release: 0.1.3**
 
 ## Docker installation
 
