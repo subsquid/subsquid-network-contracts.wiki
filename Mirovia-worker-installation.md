@@ -1,5 +1,5 @@
-================================
-1.  Worker installation instructions
+
+#  Worker installation instructions
 ================================
 ## Requirements
 
