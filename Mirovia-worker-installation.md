@@ -165,7 +165,7 @@ apt install python3.11 python3.11-venv gcc protobuf-compiler
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-2. Clone & build network node.  Ask @DJVL1 on Telegram for an access token
+2. Clone & build network node. 
 
 ```bash
 git clone --branch mirovia https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
