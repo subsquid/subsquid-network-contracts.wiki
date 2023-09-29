@@ -2,7 +2,7 @@
 
 It is crucial to run the most-up-date release on a worker node. Otherwise, there is a risk that the worker is excluded from serving queries and thus will get less rewards or no rewards at all.
 
-**Current Mirovia release: 0.1.3**
+**Current Mirovia release: 0.1.4**
 
 ## Docker installation
 
@@ -10,6 +10,7 @@ For workers run with docker, the update is straightforward:
 
 ```
 docker pull subsquid/p2p-worker:mirovia
+docker pull subsquid/rpc-node:mirovia
 docker compose up -d --force-recreate worker
 ```
 
