@@ -171,7 +171,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```bash
 git clone --branch mirovia https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
 cd subsquid-network/transport
-cargo build --release --features rpc --bin node
+cargo build --release --bin node
 ```
 
 
@@ -187,7 +187,7 @@ pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@gith
 4. Run the network node (assuming you are in the `subsquid-network/transport` directory). The command below uses `nohup`, you may also consider running it with `systemd`. The keyfile will be created at the provided path. The libp2p address and port, specified by the `--p2p-listen-addr` flag, should be open (in the reference command below the node listens on `12345`):
 
 ```bash
-nohup cargo run --release --features rpc --bin node -- \
+nohup cargo run --release --bin node -- \
     --p2p-listen-addr /ip4/0.0.0.0/tcp/12345 \
     --key </path/where/you/want/to/store/your/network/key> \
     --boot-nodes '12D3KooWSRvKpvNbsrGbLXGFZV7GYdcrYNh4W2nipwHHMYikzV58 /dns4/testnet.subsquid.io/tcp/22345' \
