@@ -250,7 +250,7 @@ nohup python -m sqa.worker.p2p \
     > worker.log 2>&1 &
 ```
 
-### Retirering the worker
+## Retirering the worker
 Withdrawing an active worker is done in 2 steps:
 
 1. Call
