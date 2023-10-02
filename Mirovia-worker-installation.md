@@ -249,3 +249,20 @@ nohup python -m sqa.worker.p2p \
     --proxy localhost:50051 \
     > worker.log 2>&1 &
 ```
+
+### Retirering the worker
+Withdrawing an active worker is done in 2 steps:
+
+1. Call
+```
+docker run subsquid/worker-registration:mirovia <PEER_ID> <WALLET_PRIVATE_KEY> deregister
+```
+to deregister the worker
+
+2. Wait for an epoch to end (currently max 30 minutes) and call 
+```
+docker run subsquid/worker-registration:mirovia <PEER_ID> <WALLET_PRIVATE_KEY> withdraw
+```
+
+
+The bond will immidiately be transferred back to your wallet
