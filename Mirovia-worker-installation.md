@@ -80,6 +80,7 @@ Copy your peer ID, and look for an entry on [this page](https://scheduler.testne
 
 #### Steps
 
+
 1. Create a new directory and save this `run_worker.sh` script in it.
 ```bash
 #!/usr/bin/env sh
@@ -141,19 +142,19 @@ EOF
 exec docker compose "$@"
 ```
 
-2. Make the script executable and run `./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
+2. Generate your `key` file by running the following command in the newly created directory. It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
+    ```
+    $ docker run --rm subsquid/rpc-node:mirovia keygen >key
+    Your peer ID: <THIS IS WHAT YOU NEED TO COPY>
+    ```
+    ⚠️ **Note:** Please make sure the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
 
-    ⚠️ **Note:** The network key for your worker will be generated on the first run and stored in the current working directory. Please make sure the generated file (named `key`) is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
-
-3. Inspect logs of the `rpc_node` container and copy your peer ID.
+3. Get `100_000` tSQD and some `AGOR` and register your peer ID on chain.
 ```
-rpc_node-1  | 2023-07-21T10:06:30.755Z INFO  [subsquid_network_transport::transport] Local peer ID: <THIS IS WHAT YOU NEED TO COPY>
+docker run --rm subsquid/worker-registration:mirovia <PEER_ID> <WALLET_PRIVATE_KEY>
 ```
 
-4. Get `100_000` tSQD and some `AGOR` and register your peer ID on chain.
-```
-docker run subsquid/worker-registration:mirovia <PEER_ID> <WALLET_PRIVATE_KEY>
-```
+4. Make the `run_worker.sh` script executable and run `./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
 
 5. Check the container statuses with `docker contrainer ls`. Check the worker logs using `docker logs -f worker-1`. After some time the worker should output the downloaded data chunks. See [Docker docs](https://docs.docker.com/engine/reference/commandline/logs/) for a reference of Docker commands.
 
