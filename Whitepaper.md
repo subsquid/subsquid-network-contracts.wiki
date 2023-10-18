@@ -118,7 +118,7 @@ The locking mechanism has an additional booster design to incentivize gateway op
 At the launch of the network the parameters are set to be `BASE_VIRTUAL_APY = 12%` and `1SQD = 4000 CU`. 
 
 For example, if a gateway operator locks 100 SQD for 2 month, the virtual yield is 2SQD, which means it can perform 8000 queries (8000 CU).
-If 100 SQD are locked for 2 years, the virtual yield is `12% * 2` so the operator gets CUs worth 48 SQD, that is it can submit up to `192000` queries to the network.
+If 100 SQD are locked for 3 years, the virtual yield is `12% * 3` APY, so the operator gets CUs worth 108 of SQD, that is it can submit up to `432000` queries to the network within the period of 3 years.
 
 ## SQD Token
 
