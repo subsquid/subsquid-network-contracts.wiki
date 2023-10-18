@@ -39,8 +39,10 @@ The Subsquid Network assumes the participation of the following actors:
 - Scheduler
 - Logs Collector
 - Rewards manager
-- Validator
 - Data Consumers
+
+![image](https://github.com/subsquid/subsquid-network-contracts/assets/8627422/d6f96dab-2316-4dc7-bf16-e6b80a5b1917)
+
 
 ### Data Providers
 
@@ -92,12 +94,31 @@ The Reward Manager is responsible for calculating and submitting worker rewards 
 
 The Reward Manager accesses the logs, calculates the rewards and submits a claimable commitment on-chain for each epoch. Each worker then should claim the reward individually. The rewards may expire after some prolonged time.
 
-### Validator
+### Data Consumers
 
-The Validator listens to the logs of the executed queries and randomly resubmits the queries to validate the response. If the original query response was different from the majority of the responses, a claim is submitted on-chain. An open claim goes through the arbitration process, initially resolved by Subsquid Labs GmbH. At a later phase, the arbitration will be automated by re-evaluating the query in an SGX environment. 
+In order to query the network, data consumers should operate a gateway or use an external service (which maybe public or require any form of payment). A gateway is bound to an on-chain address. The number of requests by a gateway can submit to the network is capped by a number calculated based on amount of locked $SQD tokens. Thus, the more tokens are locked by the gateway operator, the more bandwidth it is allowed to consume. 
 
-![image](https://github.com/subsquid/subsquid-network-contracts/assets/8627422/12f6c1ca-b03d-4704-8ad3-e3e0b2bd9d05)
+![image](https://github.com/subsquid/subsquid-network-contracts/assets/8627422/ee5317dc-d7d9-4a6c-8219-f251f566d19c)
 
+One can think of this mechanism as if the locked SQD yield virtual "compute units" (CU) based on the period the tokens are locked. All queries cost the same price of 1 CU (until complex SQL queries are implemented). 
+
+Thus, the query cap is calculated by:    
+- Calculating the virtual yield in SQD on the locked tokens (in SQD)
+- Multiplying by the current CU price (in CU/SQD)
+
+![image](https://github.com/subsquid/subsquid-network-contracts/assets/8627422/ae273d7a-97d1-4bf8-9063-2e5931c6cc7b)
+
+
+### Boosters
+
+The locking mechanism has an additional booster design to incentivize gateway operators locking the tokens for longer periods of time. The longer the lock period, the more CUs are allocated per SQD/yr. The APY is calculated as `BASE_VIRTUAL_APY * BOOSTER`. 
+
+![image](https://github.com/subsquid/subsquid-network-contracts/assets/8627422/a1ab5ce1-da58-4cdc-aac5-90728be23b9e)
+
+At the launch of the network the parameters are set to be `BASE_VIRTUAL_APY = 12%` and `1SQD = 4000 CU`. 
+
+For example, if a gateway operator locks 100 SQD for 2 month, the virtual yield is 2SQD, which means it can perform 8000 queries (8000 CU).
+If 100 SQD are locked for 2 years, the virtual yield is `12% * 2` so the operator gets CUs worth 48 SQD, that is it can submit up to `192000` queries to the network.
 
 ## SQD Token
 
