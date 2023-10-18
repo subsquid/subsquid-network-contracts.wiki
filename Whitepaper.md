@@ -106,9 +106,6 @@ Thus, the query cap is calculated by:
 - Calculating the virtual yield in SQD on the locked tokens (in SQD)
 - Multiplying by the current CU price (in CU/SQD)
 
-![image](https://github.com/subsquid/subsquid-network-contracts/assets/8627422/ae273d7a-97d1-4bf8-9063-2e5931c6cc7b)
-
-
 ### Boosters
 
 The locking mechanism has an additional booster design to incentivize gateway operators locking the tokens for longer periods of time. The longer the lock period, the more CUs are allocated per SQD/yr. The APY is calculated as `BASE_VIRTUAL_APY * BOOSTER`. 
