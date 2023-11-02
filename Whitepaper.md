@@ -117,8 +117,6 @@ The Reward Manager accesses the logs, calculates the rewards and submits a claim
 
 In order to query the network, data consumers should operate a gateway or use an external service (which maybe public or require any form of payment). A gateway is bound to an on-chain address. The number of requests by a gateway can submit to the network is capped by a number calculated based on amount of locked $SQD tokens. Thus, the more tokens are locked by the gateway operator, the more bandwidth it is allowed to consume. 
 
-![image](https://github.com/subsquid/subsquid-network-contracts/assets/8627422/ee5317dc-d7d9-4a6c-8219-f251f566d19c)
-
 One can think of this mechanism as if the locked SQD yield virtual "compute units" (CU) based on the period the tokens are locked. All queries cost the same price of 1 CU (until complex SQL queries are implemented). 
 
 Thus, the query cap is calculated by:    
