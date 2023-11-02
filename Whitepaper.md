@@ -136,6 +136,15 @@ At the launch of the network the parameters are set to be `BASE_VIRTUAL_APY = 12
 For example, if a gateway operator locks 100 SQD for 2 month, the virtual yield is 2SQD, which means it can perform 8000 queries (8000 CU).
 If 100 SQD are locked for 3 years, the virtual yield is `12% * 3` APY, so the operator gets CUs worth 108 of SQD, that is it can submit up to `432000` queries to the network within the period of 3 years.
 
+## Query Validation
+
+The Subsquid Network provides economic guarantees for the validity of the queried data, with the opt-in to validate specific queries on-chain. All query responses are signed by the worker who has executed the query which acts as a commitment to the query response. Anyone can submit such a response on-chain, and, if is deemed incorrect, the worker bond is slashed. The smart contract validation logic may be dataset specific  depending on the nature of the data being queried, with the following options:
+
+- Proof by Authority: a white-listed set of on-chain identities decide on the validity of the response. 
+- Optimistic on-chain: after the validation request is submitted, anyone can submit a claim proving the query response is incorrect. For example, assume the original query was "Return transactions matching the filter `X` in the block range `[Y, Z]`" and the response is some set of transactions `T`. During the validation window, anyone can submit a Merkle proof for some transaction `t` matching the filter `X` yet not in `T`. If no such disproofs were submitted during the decision window, the response is deemed valid.
+- Zero-Knowledge: a zero-knowledge proof that the response exactly matches the requests. The zero-knowledge proof is generated off-chain by a prover and is validated on-chain by the smart-contract.
+
+
 ## SQD Token
 
 SQD is an ERC20 token that powers Subsquid Network. It has the following functionalities:
