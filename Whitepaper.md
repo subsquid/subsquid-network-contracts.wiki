@@ -1,34 +1,53 @@
-# Subsquid Network
+# Subsquid Network: a peer-to-peer data lake for Web3 data
 ------------------
 
 ## Intro 
 
-According to [1], the number of active users engaging with decentralized applications (dApps) has now surpassed 10 million, solidifying Web3's value proposition as a permissionless backend operating on public blockchains. The permissionless nature of Web3 enables developers to seamlessly integrate existing smart contracts, thereby constructing increasingly intricate applications in a LEGO-like building process.
 
-However, Ethereum's limited block space and transaction throughput have emerged as a significant bottleneck. A promising solution for scalability, initially spearheaded by Polkadot and Cosmos, involves migrating escalating application logic into a distinct chain. This strategy, coined the "appchain thesis", has since been validated, with all major EVM chains, including Polygon, Arbitrum, Optimism, Avalanche, and BNB Chain now developing tools to launch applications on a dedicated chain. Presently, hundreds of standalone and rollup-based chains exist, and if this trend continues, we can anticipate exponential growth of app chains in the Web3 space into the tens of thousands.
+The blockchain technology, initially designed solely for peer-to-peer transfers (Bitcoin), has evovled into a general 
+purpose global execution runtime. Decentralized applications (dApps) powered by blockchains now span multiple verticals which include:
 
-This shift towards the appchain design necessitates a complete transformation of the infrastructure stack. At the bare minimum, an app chain requires:
+- Decentralized Finance (DeFi) and tokenized real-world assets (RWA)
+- Decentralized Social application (DeSoc)
+- Decentralized Gaming with peer-to-peer economy (GameFi)
+- Decentralized physical infrastructure (DePIN)
+- Decentralized creator ecomomy (Music, Videos, NFTs)
 
-1. RPC infrastructure to manage user data
-2. An indexing/caching layer to present app data
-3. Integration with popular wallets (e.g. Metamask, Zerion)
-4. A block explorer (e.g. Etherscan, Avascan, Calamar.app)
-5. Integration with aggregators (e.g. DefiLlama)
-6. Integration with analytics tools (e.g. Dune Analytics)
+A key enabler for the ever-growing scale and complexity of dApps is the emergent infrastucture, all incorporated into the "Web3 stack":
 
-The initial element, RPC for submitting transactions, is the only component that demands a (non-archival) node infrastructure. Elements 2 through 6 rely entirely on read-only data. Unfortunately, extracting historical on-chain data, event logs, and replaying transactions can account for up to 95% of the total infrastructure costs that needs to be paid by third-party integrators. As a result, only popular chains become economically viable for integration, resulting in smaller, less popular chains subsidizing a full suite of services just to launch a minimal viable product. For reference, the price of running a single dedicated RPC node starts at 500$/mo. This means that running a healthy network of 20 nodes requires an expenditure of $10,000 at a minimum. An explorer integration starts at $15,000/mo. 
+- Scalable execution (L2 chains, Rollups, Bridges, Solana)
+- Putting off-chain and real world data on-chain (e.g. Chainlink)
+- Permanent and long-term storage for large data (Arweave, Filecoin)
+- Application-specific databases and APIs (TheGraph, POKT, Kwil, WeaveDB)
 
-The Subsquid Network seeks to democratize data access, regardless of scale. State-of-the art data compression and lightweight quering engine based on local DuckDB enables very cost-efficient access to on-chain data even at a petabyte scale combined. Thus, the business model of offering the data for free to consumers while charging fixed subscription fees to the chains providing the data becomes viable. 
+![image](https://user-images.githubusercontent.com/8627422/279713390-8667b401-5213-4126-a0c2-55d39ba611e8.png)
 
-At future stages, an on-chain Spotify-like subscription model will be introduced. Premium users will be able to access additional datasets and subscription fees will be funneled to reward third-party data-providers. For example, high-quality data could be provided by Chainlink oracle providers. 
+However, an essential part of the stack is missing -- it is currently problematic to query and aggregate 
+the exponentially growing amount of data produced by the blockchains themselves (transactions and state data), applications 
+(decoded smart contract states) and the relevant off-chain data (prices, data kept in IPFS and Arweave, pruned EIP4844 data). In the traditional (Web2) world, the data produced by the application (e.g. logs or client data) are
+stored into centralized data lakes (e.g. BigQuery, Snowflake, Apache Iceberg), from where it can be queried or batch-extracted. On the contrary, the true value of the Web3 app data is unlocked when multi-chain, multi-application data can be seamlessly extracted, filtered and aggregated.
 
-For data providers (e.g. appchains) onboarding to the Subsquid Network lowers by up to 90%[2] the infrastructure costs for data-heavy integrations, such as:
+However the permissionless and decentralized nature of Web3 requires a fundamentally different solution with the following properties:
 
-- indexers
-- explorers
-- analytic platforms and multi-chain aggregators
-- real-time APIs
-- dApp backends
+- Infinite horizontal scalability: the capacity of the lake should grow indefinitely as new nodes join
+- Permissionless data access: the data can be uploaded and queried without any gatekeeping or centralized control
+- Credible neutrality: no barrier for new nodes to join
+- Trust-minimized queries: the data can be audited and the clients can verify the query result
+- Low maintainance cost: the price per query should be negligible  
+
+The Subsquid Network is set to satisfy all the properties above, with the following design decisions:
+
+- The raw data is uploaded into permanent storage by the data providers which act as oracles but for "big data"
+- The data is compressed and distributed among the network nodes
+- The node operators have to bond a secutity deposit which can be slashed for byzantine behavior 
+- Each node efficiently queries the local data with DuckDB 
+- Any query can be vefiried by submitting a signed response to an on-chain smart contract 
+
+With the recent advances in the in-process databases like DuckDB and a ever-decreasing price of quality SSD storage, the operational costs of a single node handling 1Tb of data are as low as 35$/mo [1]. 
+
+At the initial phase, the Subsquid Network only supports simple queries that can be resolved by quering the local data of a suitable node. It already provides a fundamentally new primitive for on-chain data availability, fully eliminating the need to maintain costly archival blockchain nodes for historical data access. 
+
+After the bootstrapping, the network will be endowed with an additional query planning and execution layer supporting general purpose SQL queries, inspired by Apache Calcite and DataFusion.
 
 ## Design Overview
 
