@@ -2,7 +2,7 @@
 
 ## Mirovia testnet 
 
-[July - Sept 2023]
+[July - Dec 2023]
 
 - tSQD contract
 - On-chain worker registration/deregistration
@@ -14,20 +14,11 @@
 
 ## Panthalassa testnet
 
-[Dec 2023]
+[Jan - March 2024]
 
 - Worker on-chain rewards
 - Delegation to workers
 - Query validation
-
-## Rheic public testnet
-
-[Dec 2023 - Feb 2024]
-
-- Treasury management
-- Register datasets on-chain
-- Token vesting
-
 
 ## Mainnet (Thetys)
 
