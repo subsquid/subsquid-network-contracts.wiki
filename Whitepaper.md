@@ -59,9 +59,7 @@ The Subsquid Network assumes the participation of the following actors:
 - Logs Collector
 - Rewards manager
 - Data Consumers
-
-![image](https://github.com/subsquid/subsquid-network-contracts/assets/8627422/d6f96dab-2316-4dc7-bf16-e6b80a5b1917)
-
+![image](https://github.com/subsquid/subsquid-network-contracts/assets/8627422/beb1439d-aa15-42fa-8bc2-4fa89c7fc96d)
 
 ### Data Providers
 
