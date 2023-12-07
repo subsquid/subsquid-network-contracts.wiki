@@ -109,7 +109,7 @@ version: "3.8"
 services:
 
   rpc_node:
-    image: subsquid/rpc-node:mirovia
+    image: subsquid/rpc-node:0.1.5
     environment:
       P2P_LISTEN_ADDR: /ip4/0.0.0.0/tcp/${LISTEN_PORT:-12345}
       RPC_LISTEN_ADDR: 0.0.0.0:50051
@@ -127,17 +127,22 @@ services:
     depends_on:
       rpc_node:
         condition: service_healthy
-    image: subsquid/p2p-worker:mirovia
+    image: subsquid/p2p-worker:0.1.5
     environment:
       PROXY_ADDR: rpc_node:50051
       SCHEDULER_ID: 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU
+      LOGS_COLLECTOR_ID: 12D3KooWC3GvQVqnvPwWz23sTW8G8HVokMnox62A7mnL9wwaSujk
       AWS_ACCESS_KEY_ID: 66dfc7705583f6fd9520947ac10d7e9f
       AWS_SECRET_ACCESS_KEY: a68fdd7253232e30720a4c125f35a81bd495664a154b1643b5f5d4a4a5280a4f
       AWS_S3_ENDPOINT: https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
       AWS_REGION: auto
       SENTRY_DSN: https://3d427b41736042ae85010ec2dc864f05@o1149243.ingest.sentry.io/4505589334081536
+      RPC_URL: https://arbitrum-goerli.publicnode.com/
+      MAX_GET_LOG_BLOCKS: 49000
     volumes:
       - ${DATA_DIR}:/app/data
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
     user: "${USER_ID}:${GROUP_ID}"
 EOF
 
@@ -146,7 +151,7 @@ exec docker compose "$@"
 
 2. Generate your `key` file by running the following command in the newly created directory. It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
     ```
-    $ docker run --rm subsquid/rpc-node:mirovia keygen >key
+    $ docker run --rm subsquid/rpc-node:0.1.5 keygen >key
     Your peer ID: <THIS IS WHAT YOU NEED TO COPY>
     ```
     ⚠️ **Note:** Please make sure the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
@@ -172,7 +177,7 @@ exec docker compose "$@"
 2. Clone & build network node. Obtain `GITHUB_TOKEN` in the private node operator chat.
 
     ```bash
-    git clone --branch mirovia https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
+    git clone --branch 0.1.5 https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
     cd subsquid-network/transport
     cargo build --release --bin node
     ```
@@ -182,7 +187,7 @@ exec docker compose "$@"
     ```bash
     python3.11 -m venv env
     . env/bin/activate
-    pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@mirovia"
+    pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.1.5"
     ```
 
 4. Generate your key file by running the following command (assuming you are in the `subsquid-network/transport` directory). It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
@@ -231,18 +236,20 @@ exec docker compose "$@"
     ```
 
 
-7. Setup read data access credentials & sentry via env variables:
+7. Setup read data access credentials, sentry, and RPC via env variables:
 
     ```bash
-    cat <<EOF > .s3-access
+    cat <<EOF > .worker-env
     export AWS_ACCESS_KEY_ID=66dfc7705583f6fd9520947ac10d7e9f
     export AWS_SECRET_ACCESS_KEY=a68fdd7253232e30720a4c125f35a81bd495664a154b1643b5f5d4a4a5280a4f
     export AWS_S3_ENDPOINT=https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
     export AWS_REGION=auto
     export SENTRY_DSN=https://3d427b41736042ae85010ec2dc864f05@o1149243.ingest.sentry.io/4505589334081536
+    export RPC_URL=https://arbitrum-goerli.publicnode.com/
+    export MAX_GET_LOG_BLOCKS=49000
     EOF
 
-    source .s3-access
+    source .worker-env
     ```
 
 8. Run the worker process (in the console where you have your virtualenv active). You may run it with `systemd` instead of `nohup` to tolerate server restarts.
@@ -250,8 +257,10 @@ exec docker compose "$@"
     ```bash
     nohup python -m sqa.worker.p2p \
         --scheduler-id 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU \
+        --logs-collector-id 12D3KooWC3GvQVqnvPwWz23sTW8G8HVokMnox62A7mnL9wwaSujk \
         --data-dir </path/where/you/want/to/store/downloaded/data> \
         --proxy localhost:50051 \
+        --prometheus-port <port_on_which_you_want_to_expose_prometheus_metrics> \
         > worker.log 2>&1 &
     ```
 
