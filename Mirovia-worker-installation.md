@@ -6,7 +6,7 @@
 To run a single worker you need:
 
 * 4 vCPU
-* 8GB RAM
+* 16GB RAM
 * 1TB SSD 
 * Stable 24/7 Internet connection, at least 1Gbit
 * public IP and two ports open for incoming TCP traffic (default is 12345 and 9090, but can be changed)
@@ -144,6 +144,10 @@ services:
     ports:
       - "${PROMETHEUS_PORT:-9090}:9090"
     user: "${USER_ID}:${GROUP_ID}"
+    deploy:
+      resources:
+        limits:
+          memory: 16G
 EOF
 
 exec docker compose "$@"
