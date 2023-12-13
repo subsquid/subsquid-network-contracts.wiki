@@ -109,7 +109,7 @@ version: "3.8"
 services:
 
   rpc_node:
-    image: subsquid/rpc-node:0.1.5
+    image: subsquid/rpc-node:0.1.6
     environment:
       P2P_LISTEN_ADDR: /ip4/0.0.0.0/tcp/${LISTEN_PORT:-12345}
       RPC_LISTEN_ADDR: 0.0.0.0:50051
@@ -127,7 +127,7 @@ services:
     depends_on:
       rpc_node:
         condition: service_healthy
-    image: subsquid/p2p-worker:0.1.5
+    image: subsquid/p2p-worker:0.1.6
     environment:
       PROXY_ADDR: rpc_node:50051
       SCHEDULER_ID: 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU
@@ -155,7 +155,7 @@ exec docker compose "$@"
 
 2. Generate your `key` file by running the following command in the newly created directory. It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
     ```
-    $ docker run --rm subsquid/rpc-node:0.1.5 keygen >key
+    $ docker run --rm subsquid/rpc-node:0.1.6 keygen >key
     Your peer ID: <THIS IS WHAT YOU NEED TO COPY>
     ```
     ⚠️ **Note:** Please make sure the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
@@ -181,7 +181,7 @@ exec docker compose "$@"
 2. Clone & build network node. Obtain `GITHUB_TOKEN` in the private node operator chat.
 
     ```bash
-    git clone --branch 0.1.5 https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
+    git clone --branch 0.1.6 https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
     cd subsquid-network/transport
     cargo build --release --bin node
     ```
@@ -191,7 +191,7 @@ exec docker compose "$@"
     ```bash
     python3.11 -m venv env
     . env/bin/activate
-    pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.1.5"
+    pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.1.6"
     ```
 
 4. Generate your key file by running the following command (assuming you are in the `subsquid-network/transport` directory). It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
@@ -249,7 +249,6 @@ exec docker compose "$@"
     export AWS_S3_ENDPOINT=https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
     export AWS_REGION=auto
     export SENTRY_DSN=https://3d427b41736042ae85010ec2dc864f05@o1149243.ingest.sentry.io/4505589334081536
-    export RPC_URL=https://arbitrum-goerli.publicnode.com/
     export MAX_GET_LOG_BLOCKS=49000
     EOF
 
@@ -265,6 +264,7 @@ exec docker compose "$@"
         --data-dir </path/where/you/want/to/store/downloaded/data> \
         --proxy localhost:50051 \
         --prometheus-port <port_on_which_you_want_to_expose_prometheus_metrics> \
+        --rpc-url https://arbitrum-goerli.publicnode.com/ \
         > worker.log 2>&1 &
     ```
 
