@@ -2,7 +2,7 @@
 
 It is crucial to run the most-up-date release on a worker node. Otherwise, there is a risk that the worker is excluded from serving queries and thus will get less rewards or no rewards at all.
 
-**Current Mirovia release: 0.1.5**
+**Current Mirovia release: 0.1.6**
 
 ## Docker installation
 
@@ -18,7 +18,7 @@ _Note, that building from sources is recommended only for experienced node opera
 For worker nodes built from sources, replace GITHUB_TOKEN with the token published to the Mirovia Testnet Runners TG group and run:
 
 ```
-pip install --upgrade --force-reinstall "subsquid-eth-archive[p2p-worker] @git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.1.5"
+pip install --upgrade --force-reinstall "subsquid-eth-archive[p2p-worker] @git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.1.6"
 ```
 
 Afterwards, restart the worker. We recommend running the worker as a `systemd` service.
