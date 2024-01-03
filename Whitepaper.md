@@ -22,10 +22,9 @@ A key enabler for the ever-growing scale and complexity of dApps is the emergent
 
 ![image](https://user-images.githubusercontent.com/8627422/279713390-8667b401-5213-4126-a0c2-55d39ba611e8.png)
 
-However, an essential part of the stack is missing -- it is currently problematic to query and aggregate 
+However, an essential part of the stack is missing — it is currently problematic to query and aggregate 
 the exponentially growing amount of data produced by the blockchains themselves (transactions and state data), applications 
-(decoded smart contract states) and the relevant off-chain data (prices, data kept in IPFS and Arweave, pruned EIP4844 data). In the traditional (Web2) world, the data produced by the application (e.g. logs or client data) are
-stored into centralized data lakes (e.g. BigQuery, Snowflake, Apache Iceberg), from where it can be queried or batch-extracted. On the contrary, the true value of the Web3 app data is unlocked when multi-chain, multi-application data can be seamlessly extracted, filtered and aggregated.
+(decoded smart contract states) and the relevant off-chain data (prices, data kept in IPFS and Arweave, pruned EIP4844 data). In the traditional (Web2) world, the data produced by the application (e.g. logs or client data) is stored in centralized data lakes (e.g. BigQuery, Snowflake, Apache Iceberg), from which it can be queried or batch-extracted. On the contrary, the true value of the Web3 app data is unlocked when multi-chain, multi-application data can be seamlessly extracted, filtered and aggregated.
 
 However the permissionless and decentralized nature of Web3 requires a fundamentally different solution with the following properties:
 
@@ -33,19 +32,19 @@ However the permissionless and decentralized nature of Web3 requires a fundament
 - Permissionless data access: the data can be uploaded and queried without any gatekeeping or centralized control
 - Credible neutrality: no barrier for new nodes to join
 - Trust-minimized queries: the data can be audited and the clients can verify the query result
-- Low maintainance cost: the price per query should be negligible  
+- Low maintenance cost: the price per query should be negligible  
 
 The Subsquid Network is set to satisfy all the properties above, with the following design decisions:
 
 - The raw data is uploaded into permanent storage by the data providers which act as oracles but for "big data"
 - The data is compressed and distributed among the network nodes
-- The node operators have to bond a secutity deposit which can be slashed for byzantine behavior 
+- The node operators have to bond a security deposit which can be slashed for byzantine behavior 
 - Each node efficiently queries the local data with DuckDB 
-- Any query can be vefiried by submitting a signed response to an on-chain smart contract 
+- Any query can be verified by submitting a signed response to an on-chain smart contract 
 
 With the recent advances in the in-process databases like DuckDB and a ever-decreasing price of quality SSD storage, the operational costs of a single node handling 1Tb of data are as low as 35$/mo [1]. 
 
-At the initial phase, the Subsquid Network only supports simple queries that can be resolved by quering the local data of a suitable node. It already provides a fundamentally new primitive for on-chain data availability, fully eliminating the need to maintain costly archival blockchain nodes for historical data access. 
+At the initial phase, the Subsquid Network only supports simple queries that can be resolved by querying the local data of a suitable node. It already provides a fundamentally new primitive for on-chain data availability, fully eliminating the need to maintain costly archival blockchain nodes for historical data access. 
 
 After the bootstrapping, the network will be endowed with an additional query planning and execution layer supporting general purpose SQL queries, inspired by Apache Calcite and DataFusion.
 
@@ -63,17 +62,17 @@ The Subsquid Network assumes the participation of the following actors:
 
 ### Data Providers
 
-Data Providers produce data to be served by Subsquid Network. Currently, the focus is on on-chain data, and the data providers are chains. Currently, only EVM- and Substrate-based chains are supported, while plans exist to support Cosmos chains and Solana.
+Data Providers produce data to be served by the Subsquid Network. Currently, the focus is on on-chain data, and the data providers are chains. Currently, only EVM- and Substrate-based chains are supported, while plans exist to support Cosmos chains and Solana.
 
-Data providers are responsible for ensuring the quality of data and that the it is provided in a timely manner. During the bootstrap phase, Subsquid Labs GmbH acts as the sole data provider for the Subsquid Network, serving as a proxy for the chains from which the data is ingested block-by-block. The ingested data is validated by comparing the hashes, split into small compressed chunks and saved into persistent storage, from which the chunks are randomly distributed between the workers.
+Data providers are responsible for ensuring the quality of data and that it is provided in a timely manner. During the bootstrap phase, Subsquid Labs GmbH acts as the sole data provider for the Subsquid Network, serving as a proxy for the chains from which the data is ingested block-by-block. The ingested data is validated by comparing the hashes, split into small compressed chunks and saved into persistent storage, from which the chunks are randomly distributed between the workers.
 
 ![image](https://user-images.githubusercontent.com/8627422/255241118-9ba68865-c088-42ac-a01b-f961d1ed564b.png)
 
-The metadata is saved on-chain and is updated by the data provider each time a new piece of the data is uploaded. The metadata describes the schema, the data layout, the reserved storage and the desired replication factor to be accomodated by the network. The metadata structure is presented in an Appendix
+The metadata is saved on-chain and is updated by the data provider each time a new piece of the data is uploaded. The metadata describes the schema, the data layout, the reserved storage and the desired replication factor to be accommodated by the network. The metadata structure is presented in an Appendix
 
-The data provider is incentivized to provided consistent and valid data, and it is the data provider's responsibility to make the data available in the persistent storage. At the bootstrap phase, the persistent storage used by Subsquid Labs is an S3 compatible service with backups pinned to IPFS. As the network matures, more data providers and storage options will be supported, with the data providers vetted by on-chain governance and known identities. 
+The data provider is incentivized to provide consistent and valid data, and it is the data provider's responsibility to make the data available in the persistent storage. At the bootstrap phase, the persistent storage used by Subsquid Labs is an S3 compatible service with backups pinned to IPFS. As the network matures, more data providers and storage options will be supported, with the data providers vetted by on-chain governance and known identities.
 
-Data providers pay on-chain subscription fees to the network to make data available and to have it served by workers. These fees are are sent to the Subsquid Network treasury. 
+Data providers pay on-chain subscription fees to the network to make data available and to have it served by workers. These fees are sent to the Subsquid Network treasury.
 
 ### Scheduler
 
@@ -84,7 +83,7 @@ The scheduler is responsible for distributing the data chunks submitted by the d
 
 ### Workers
 
-Workers contribute the storage and compute resources to the network, serve the data to peer-to-peer to consumersand are rewarded with $SQD tokens. Each worker has to be registered on-chain by bonding `100_000` SQD tokens which can be slashed if the worker provable violates the protocol rule. $SQD holders can also delegate to a specific worker to signal the reliability of the worker and get a cut of the reward. 
+Workers contribute the storage and compute resources to the network, serve the data to peer-to-peer to consumers, and are rewarded with $SQD tokens. Each worker has to be registered on-chain by bonding `100_000` SQD tokens which can be slashed if the worker provable violates the protocol rule. $SQD holders can also delegate to a specific worker to signal the reliability of the worker and get a cut of the reward. 
 
 The rewards are distributed each epoch and depend on:
 - Previous number of epochs the worker stayed online
@@ -93,12 +92,12 @@ The rewards are distributed each epoch and depend on:
 - Fairness
 - Liveness during the epoch
 
-The worker submit to the Validator ping information along with the signed logs of the executed query requests, thus committing to the results returned to the clients. 
+The worker submits to the Validator ping information along with the signed logs of the executed query requests, thus committing to the results returned to the clients.
 
 
 ### Logs collector
 
-The Logs Collector sole responsibility is to collect the liveness pings and the query execution logs from the workers, batch them and save into public persistent storage. The logs are signed by the worker P2P identies and pinned into IPFS. The data is stored for at least 6 months and is used by the other actors. 
+The Logs Collector sole responsibility is to collect the liveness pings and the query execution logs from the workers, batch them and save into public persistent storage. The logs are signed by the worker P2P identities and pinned into IPFS. The data is stored for at least 6 months and is used by the other actors. 
 
 ### Reward Manager
 
@@ -113,7 +112,7 @@ The Reward Manager accesses the logs, calculates the rewards and submits a claim
 
 ### Data Consumers
 
-In order to query the network, data consumers should operate a gateway or use an external service (which maybe public or require any form of payment). A gateway is bound to an on-chain address. The number of requests by a gateway can submit to the network is capped by a number calculated based on amount of locked $SQD tokens. Thus, the more tokens are locked by the gateway operator, the more bandwidth it is allowed to consume. 
+In order to query the network, data consumers should operate a gateway or use an external service (which may be public or require any form of payment). A gateway is bound to an on-chain address. The number of requests that a gateway can submit to the network is capped by a number calculated based on amount of locked $SQD tokens. Thus, the more tokens are locked by the gateway operator, the more bandwidth it is allowed to consume. 
 
 One can think of this mechanism as if the locked SQD yield virtual "compute units" (CU) based on the period the tokens are locked. All queries cost the same price of 1 CU (until complex SQL queries are implemented). 
 
@@ -280,13 +279,13 @@ In words, `s[i]` and `t[i]` correspond to the contribution of the `i`-th worker 
 
 The traffic weight `t[i]` is a geometric average of the normalized scanned (`t_scanned[i]`)  and the egress (`t_e[i]`) traffic processed by the worker. It is calculated by aggregating the logs of the queries processed by the worker during the epoch, and for each processed query the worker reports the response size (egress) and the number of scanned data chunks.
 
-The max potential yield for the epoch is given by `rAPR` discribed above:
+The max potential yield for the epoch is given by `rAPR` described above:
 
 ```
 r_max = rAPR/365 * EPOCH_LENGTH
 ```
 
-The actuall yield `r[i]` for the `i`-th worker is discounted:
+The actual yield `r[i]` for the `i`-th worker is discounted:
 
 ```
 r[i] = r_max * D_liveness * D_traffic(t_i, s_i) * D_tenure
@@ -304,10 +303,10 @@ It has the following properties:
 
 - Always in the interval `[0, 1]`
 - Goes to zero as `t_i` goes to zero
-- Neutral (i.e. close to 1) when `s_i ~ t_i` that is, the stake contribution fair (proportial to the traffic contribution)
+- Neutral (i.e. close to 1) when `s_i ~ t_i` that is, the stake contribution fair (proportional to the traffic contribution)
 - Excess traffic contributes only sub-linearly to the reward
 
-`D_liveness` is a liveness factor calculated as the percentage of the time the worker is self-reported as online. A worker sends a ping message every 10 seconds, and if there no pings within a minute, the worker is deemed offline for this period of time. The liveness factor is the persentage of the time (with minute-based granularity) the network is live. We suggest a piecewise linear function with the following properties:
+`D_liveness` is a liveness factor calculated as the percentage of the time the worker is self-reported as online. A worker sends a ping message every 10 seconds, and if there no pings within a minute, the worker is deemed offline for this period of time. The liveness factor is the percentage of the time (with minute-based granularity) the network is live. We suggest a piecewise linear function with the following properties:
 
 - It is `0` below a reasonably high threshold (set to `0.8`)
 - Sharply increases to near `1` in the "intermediary" regime `0.8-0.9`
@@ -328,14 +327,14 @@ Finally, `D_tenure` is a long-range liveness factor incentivizing consistent liv
 The total claimable reward for the `i`-th worker and the stakers is calculates simply as `r[i] * s[i]`. Clearly, `s[i]` is the sum of the (fixed) bond `b[i]` and the (variable) delegated stake `d[i]`. Thus, the delegator rewards account for `r[i] * d[i]`.  This extra reward part is split between the worker and the delegators:
 
 - The worker gets: `r[i] * b[i] + 0.5 * r[i] * s[i]`
-- The delegators get `0.5 * r[i] * s[i]`, effectively attining `0.5 * r[i]` as the effectual reward rate.
+- The delegators get `0.5 * r[i] * s[i]`, effectively attaining `0.5 * r[i]` as the effectual reward rate.
 
 The rationale for this split is:
 - Make the worker accountable for `r[i]`
-- Incentivize the worker to attarch stakers (the additional reward part)
+- Incentivize the worker to attach stakers (the additional reward part)
 - Incentivize the stakers to stake for a worker with high liveness (and, in general, high `r[i]`)
 
-At an equilibrium, the stakers will get `10%` annual yield, while workers get anything in betweek `20-30%` depending on the staked funds. Note, that the maximal stake is limited by the bond size.
+At an equilibrium, the stakers will get `10%` annual yield, while workers get anything in between `20-30%` depending on the staked funds. Note, that the maximal stake is limited by the bond size.
 
 
 ## References
