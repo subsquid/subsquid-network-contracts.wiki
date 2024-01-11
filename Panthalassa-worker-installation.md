@@ -107,7 +107,7 @@ exec docker compose "$@"
     ```
     ⚠️ **Note:** Please make sure the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
 
-3. Get `100_000` tSQD and register your peer ID on chain.
+3. Get `100_000` tSQD and register your worker [here](https://app.subsquid.io/profile/workers).
 
 4. Make the `run_worker.sh` script executable and run `./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
 
@@ -145,7 +145,7 @@ exec docker compose "$@"
     ```
 
 
-5. Get some tSQD and register your peer ID on chain.
+5. Get some tSQD and register your peer [here](https://app.subsquid.io/profile/workers).
 
 6. Run the network node (assuming you are in the `subsquid-network/transport` directory). The command below uses `nohup`, you may also consider running it with `systemd`. The keyfile will be created at the provided path. The libp2p address and port, specified by the `--p2p-listen-addr` flag, should be open (in the reference command below the node listens on `12345`):
 
@@ -195,7 +195,7 @@ exec docker compose "$@"
         > worker.log 2>&1 &
     ```
 
-## Retiring the worker
+## Retiring the worker (deprecated)
 Withdrawing an active worker is done in 2 steps:
 
 1. Execute this command to unregister the worker.
