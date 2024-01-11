@@ -6,6 +6,5 @@
 
 ## Panthalassa testnet
 
-This is a WIP sketch. 
 
-![panthalassa_network_architecutre](https://github.com/subsquid/subsquid-network-contracts/assets/8627422/62288d36-b3ce-4042-959a-522570566e02)
+![panthalassa_architecture](https://github.com/subsquid/subsquid-network-contracts/assets/9394821/62af4b62-6975-4c7f-b5dc-ec6000308516)
