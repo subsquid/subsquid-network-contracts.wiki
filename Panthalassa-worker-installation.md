@@ -107,7 +107,7 @@ exec docker compose "$@"
     ```
     ⚠️ **Note:** Please make sure the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
 
-3. Get `100_000` tSQD and register your worker [here](https://app.subsquid.io/profile/workers).
+3. Get `100_000` tSQD and register your worker [here](https://app.subsquid.io/profile/workers?testnet).
 
 4. Make the `run_worker.sh` script executable and run `./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
 
