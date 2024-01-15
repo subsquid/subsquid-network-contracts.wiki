@@ -145,7 +145,7 @@ exec docker compose "$@"
     ```
 
 
-5. Register your worker by logging into the testnet Web APP with the Primary Wallet provided in the onboarding form.  [[See the detailed instructions here|Worker-on‐chain-registration]].
+5. Register your worker by logging into the testnet Web APP with the Primary Wallet provided in the onboarding form. You will need the Peer ID from step 4.  [[See the detailed instructions here|Worker-on‐chain-registration]].
 
 6. Run the network node (assuming you are in the `subsquid-network/transport` directory). The command below uses `nohup`, you may also consider running it with `systemd`. The keyfile will be created at the provided path. The libp2p address and port, specified by the `--p2p-listen-addr` flag, should be open (in the reference command below the node listens on `12345`):
 
