@@ -1,7 +1,7 @@
 Before you run a worker node, you need to register it on-chain using our web application. Here are the steps to do this:
 
 1. Go to https://app.subsquid.io, click "Switch to Network"
-2. Connect the EVM wallet (we recommend using Metamask). It must be the "Primary Wallet"  you provided in the DeForm application. 
+2. Connect the EVM wallet (we recommend using Metamask). Use the Primary address you provided in the DeForm application to sign the log in message. 
 3. Go to "Profile -> My Workers"
 4. Click "Add Worker"
 5. You should see a vesting contract owned by your primary wallet pre-funded with tSQD
