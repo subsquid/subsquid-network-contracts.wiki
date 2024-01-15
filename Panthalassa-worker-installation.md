@@ -10,10 +10,10 @@ To run a single worker you need:
 * 1TB SSD 
 * Stable 24/7 Internet connection, at least 1Gbit
 * public IP and two ports open for incoming TCP traffic (default is 12345 and 9090, but can be changed)
-* `100_000` `tSQD` tokens (funded to a vesting contract owned by the Primary Address). 
+* `100_000` `tSQD` tokens (funded to a special vesting contract owned by the Primary Address). 
 * Some Arbitrum Sepolia ETH (for gas)
 
-A single account can register multiple workers.
+The same Primary Address can be used to register multiple workers (if the vesting contract has sufficient funds).
 
 There are two options two run the worker:
 1. using Docker,
