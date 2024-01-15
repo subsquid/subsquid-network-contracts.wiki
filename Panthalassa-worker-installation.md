@@ -30,75 +30,7 @@ Please refer to the appropriate section for further instructions.
 #### Steps
 
 
-1. Create a new directory and save this `run_worker.sh` script in it.
-```bash
-#!/usr/bin/env sh
-
-docker compose --version >/dev/null || (echo "Docker compose not installed"; exit 1)
-
-if [ ! -d "$1" ]
-then
-    echo "Provided data directory ($1) does not exist. Usage: $0 <DATA_DIR> <DOCKER_COMPOSE_ARGS>"
-    exit 1
-fi
-
-# Get absolute path
-DATA_DIR="$(cd "$(dirname -- "$1")" >/dev/null; pwd -P)/$(basename -- "$1")"
-echo "Using data dir $DATA_DIR"
-shift
-
-export USER_ID=$(id -u)
-export GROUP_ID=$(id -g)
-
-cat <<EOF > docker-compose.yml
-version: "3.8"
-
-services:
-
-  rpc_node:
-    image: subsquid/rpc-node:0.2.0
-    environment:
-      P2P_LISTEN_ADDR: /ip4/0.0.0.0/tcp/${LISTEN_PORT:-12345}
-      RPC_LISTEN_ADDR: 0.0.0.0:50051
-      BOOT_NODES: >
-        12D3KooWSRvKpvNbsrGbLXGFZV7GYdcrYNh4W2nipwHHMYikzV58 /dns4/testnet.subsquid.io/tcp/22345,
-        12D3KooWQC9tPzj2ShLn39RFHS5SGbvbP2pEd7bJ61kSW2LwxGSB /dns4/testnet.subsquid.io/tcp/22346
-      KEY_PATH: /app/data/key
-    volumes:
-      - ./:/app/data
-    user: "${USER_ID}:${GROUP_ID}"
-    ports:
-      - "${LISTEN_PORT:-12345}:${LISTEN_PORT:-12345}"
-
-  worker:
-    depends_on:
-      rpc_node:
-        condition: service_healthy
-    image: subsquid/p2p-worker:0.2.0
-    environment:
-      PROXY_ADDR: rpc_node:50051
-      SCHEDULER_ID: 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU
-      LOGS_COLLECTOR_ID: 12D3KooWC3GvQVqnvPwWz23sTW8G8HVokMnox62A7mnL9wwaSujk
-      AWS_ACCESS_KEY_ID: 66dfc7705583f6fd9520947ac10d7e9f
-      AWS_SECRET_ACCESS_KEY: a68fdd7253232e30720a4c125f35a81bd495664a154b1643b5f5d4a4a5280a4f
-      AWS_S3_ENDPOINT: https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
-      AWS_REGION: auto
-      SENTRY_DSN: https://3d427b41736042ae85010ec2dc864f05@o1149243.ingest.sentry.io/4505589334081536
-      RPC_URL: ${RPC_URL:-https://sepolia-rollup.arbitrum.io/rpc}
-      MAX_GET_LOG_BLOCKS: ${MAX_GET_LOG_BLOCKS:-50000}
-    volumes:
-      - ${DATA_DIR}:/app/data
-    ports:
-      - "${PROMETHEUS_PORT:-9090}:9090"
-    user: "${USER_ID}:${GROUP_ID}"
-    deploy:
-      resources:
-        limits:
-          memory: 16G
-EOF
-
-exec docker compose "$@"
-```
+1. Create a new directory and save this [`run_worker.sh`](https://gist.githubusercontent.com/Wiezzel/604a0d812c40ae64899ed2361b43b0e5/raw/5f25c4991088b37de92dd577bdb72efd4ceb8074/run_worker.sh) script in it.
 
 2. Generate your `key` file by running the following command in the newly created directory. It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
     ```
