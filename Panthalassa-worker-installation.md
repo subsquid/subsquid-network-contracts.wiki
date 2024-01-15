@@ -145,7 +145,7 @@ exec docker compose "$@"
     ```
 
 
-5. Get some tSQD and register your peer ([[instructions here|Worker-on‐chain-registration]]).
+5. Register your worker by logging into the testnet Web APP with the Primary Wallet provided in the onboarding form.  [[See the detailed instructions here|Worker-on‐chain-registration]].
 
 6. Run the network node (assuming you are in the `subsquid-network/transport` directory). The command below uses `nohup`, you may also consider running it with `systemd`. The keyfile will be created at the provided path. The libp2p address and port, specified by the `--p2p-listen-addr` flag, should be open (in the reference command below the node listens on `12345`):
 
@@ -228,7 +228,7 @@ INFO  [subsquid_network_transport::transport] Local peer ID: <THIS IS WHAT YOU N
 
 ### How do I get `tSQD` tokens ?
 
-Fill the form and follow the emails and announcements. We will reach out via e-mail or TG to confirm address.
+The tokens are distributed to dedicated vesting contracts owned by the Primary address. Only node operators onboarded via a DeForm application received a `tSQD` allocation and thus can run worker(s)
 
 ### I see `Insufficient peers...` error in the worker logs
 
