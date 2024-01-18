@@ -30,7 +30,7 @@ Please refer to the appropriate section for further instructions.
 #### Steps
 
 
-1. Create a new directory and save this [`run_worker.sh`](https://gist.githubusercontent.com/Wiezzel/604a0d812c40ae64899ed2361b43b0e5/raw/5f25c4991088b37de92dd577bdb72efd4ceb8074/run_worker.sh) script in it.
+1. Create a new directory and save this [`run_worker.sh`](https://gist.githubusercontent.com/Wiezzel/604a0d812c40ae64899ed2361b43b0e5/raw/593d418ab0ac162979e8b57f0da5145c2fc74f81/run_worker.sh) script in it.
 
 2. Generate your `key` file by running the following command in the newly created directory. It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
     ```
