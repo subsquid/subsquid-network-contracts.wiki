@@ -34,7 +34,7 @@ Please refer to the appropriate section for further instructions.
 
 2. Generate your `key` file by running the following command in the newly created directory. It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
     ```
-    $ docker run --rm subsquid/rpc-node:0.2.1 keygen >key
+    $ docker run --rm subsquid/rpc-node:0.2.2 keygen >key
     Your peer ID: <THIS IS WHAT YOU NEED TO COPY>
     ```
     ⚠️ **Note:** Please make sure the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
@@ -57,7 +57,7 @@ Please refer to the appropriate section for further instructions.
 2. Clone & build network node. Obtain `GITHUB_TOKEN` in the private node operator chat.
 
     ```bash
-    git clone --branch 0.2.1 https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
+    git clone --branch 0.2.2 https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
     cd subsquid-network/transport
     cargo build --release --bin node
     ```
@@ -67,7 +67,7 @@ Please refer to the appropriate section for further instructions.
     ```bash
     python3.11 -m venv env
     . env/bin/activate
-    pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.2.0"
+    pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.2.1"
     ```
 
 4. Generate your key file by running the following command (assuming you are in the `subsquid-network/transport` directory). It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
