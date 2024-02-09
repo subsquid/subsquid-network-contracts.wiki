@@ -67,7 +67,7 @@ Please refer to the appropriate section for further instructions.
     ```bash
     python3.11 -m venv env
     . env/bin/activate
-    pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.2.1"
+    pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.2.2"
     ```
 
 4. Generate your key file by running the following command (assuming you are in the `subsquid-network/transport` directory). It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
@@ -107,8 +107,6 @@ Please refer to the appropriate section for further instructions.
     export AWS_S3_ENDPOINT=https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
     export AWS_REGION=auto
     export SENTRY_DSN=https://3d427b41736042ae85010ec2dc864f05@o1149243.ingest.sentry.io/4505589334081536
-    export MAX_GET_LOG_BLOCKS=50000
-    export ENABLE_ALLOCATIONS=1
     EOF
 
     source .worker-env
