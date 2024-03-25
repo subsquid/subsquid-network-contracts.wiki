@@ -9,7 +9,9 @@ To run a single worker you need:
 * 16GB RAM
 * 1TB SSD 
 * Stable 24/7 Internet connection, at least 1Gbit
-* public IP and two ports open for incoming TCP traffic (default is 12345 and 9090, but can be changed)
+* public IP and two ports open for incoming traffic:
+  * one UDP port for p2p communication (default 12345),
+  * one TCP port for Prometheus metrics (default 9090).
 * `100_000` `tSQD` tokens (funded to a special vesting contract owned by the Primary Address). 
 * Some Arbitrum Sepolia ETH (for gas)
 
@@ -34,14 +36,16 @@ Please refer to the appropriate section for further instructions.
 
 2. Generate your `key` file by running the following command in the newly created directory. It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
     ```
-    $ docker run --rm subsquid/rpc-node:0.2.2 keygen >key
+    $ docker run --rm subsquid/rpc-node:0.2.4 keygen >key
     Your peer ID: <THIS IS WHAT YOU NEED TO COPY>
     ```
     ⚠️ **Note:** Please make sure the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
 
 3. Register your worker by logging into the testnet Web APP with the Primary Wallet provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
 
-4. Make the `run_worker.sh` script executable and run `./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
+4. Make the `run_worker.sh` script executable and run `PUBLIC_IP=<your public ip> ./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
+
+    ⚠️ **Note:** Setting `PUBLIC_IP` is currently required for the node to be publicly discoverable.
 
 5. Check the container statuses with `docker contrainer ls`. Check the worker logs using `docker logs -f worker-1`. After some time the worker should output the downloaded data chunks. See [Docker docs](https://docs.docker.com/engine/reference/commandline/logs/) for a reference of Docker commands.
 
@@ -57,7 +61,7 @@ Please refer to the appropriate section for further instructions.
 2. Clone & build network node. Obtain `GITHUB_TOKEN` in the private node operator chat.
 
     ```bash
-    git clone --branch 0.2.2 https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
+    git clone --branch 0.2.4 https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
     cd subsquid-network/transport
     cargo build --release --bin node
     ```
@@ -67,7 +71,7 @@ Please refer to the appropriate section for further instructions.
     ```bash
     python3.11 -m venv env
     . env/bin/activate
-    pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.2.2"
+    pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.2.4"
     ```
 
 4. Generate your key file by running the following command (assuming you are in the `subsquid-network/transport` directory). It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
@@ -83,10 +87,10 @@ Please refer to the appropriate section for further instructions.
 
     ```bash
     nohup cargo run --release --bin node -- \
-        --p2p-listen-addr /ip4/0.0.0.0/tcp/12345 \
+        --p2p-listen-addrs /ip4/0.0.0.0/udp/12345/quic-v1 \
         --key <FILE PATH WHERE YOUR KEY IS SAVED> \
-        --boot-nodes '12D3KooWSRvKpvNbsrGbLXGFZV7GYdcrYNh4W2nipwHHMYikzV58 /dns4/testnet.subsquid.io/tcp/22345' \
-        --boot-nodes '12D3KooWQC9tPzj2ShLn39RFHS5SGbvbP2pEd7bJ61kSW2LwxGSB /dns4/testnet.subsquid.io/tcp/22346' \
+        --boot-nodes '12D3KooWSRvKpvNbsrGbLXGFZV7GYdcrYNh4W2nipwHHMYikzV58 /dns4/testnet.subsquid.io/udp/22445/quic-v1' \
+        --boot-nodes '12D3KooWQC9tPzj2ShLn39RFHS5SGbvbP2pEd7bJ61kSW2LwxGSB /dns4/testnet.subsquid.io/udp/22446/quic-v1' \
         --bootstrap \
         > network.log 2>&1 &
     ```
