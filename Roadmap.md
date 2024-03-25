@@ -18,8 +18,10 @@
 
 - Worker on-chain rewards
 - Delegation to workers
-- Query validation
 
-## Thetys testnet
+## Thetys testnet (pre-mainnet)
 
-Q2 2024
+[April 2024]
+
+- Rust workers
+- Stability improvements
