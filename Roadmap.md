@@ -20,6 +20,6 @@
 - Delegation to workers
 - Query validation
 
-## Mainnet (Thetys)
+## Thetys testnet
 
 Q2 2024
