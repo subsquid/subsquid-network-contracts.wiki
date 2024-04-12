@@ -90,20 +90,6 @@ Please refer to the appropriate section for further instructions.
 6. When the worker gets recognized by the scheduler, it should start downloading data and serving queries.
 
 
-## Retiring the worker (deprecated)
-Withdrawing an active worker is done in 2 steps:
-
-1. Execute this command to unregister the worker.
-    ```
-    docker run subsquid/worker-registration:mirovia <PEER_ID> <WALLET_PRIVATE_KEY> deregister
-    ```
-
-2. Wait for an epoch to end (currently max 30 minutes) and execute this command. The bond will immediately be transferred back to your wallet.
-    ```
-    docker run subsquid/worker-registration:mirovia <PEER_ID> <WALLET_PRIVATE_KEY> withdraw
-    ```
-
-
 ## FAQ
 
 ### Where do I find PEER_ID ?
