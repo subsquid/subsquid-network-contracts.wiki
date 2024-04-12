@@ -10,5 +10,5 @@ Before you run a worker node, you need to register it on-chain using our web app
 <img width="573" alt="image" src="https://github.com/subsquid/subsquid-network-contracts/assets/13373081/fecb644b-5f99-498b-9e0f-07402fcb553a">
 
 5. Fill the form and submit it by signing a transaction. Use the PeerID of the worker you are registering.
-6. Repeat the steps 3-5 if you want to run more workers
+6. Repeat steps 3-5 if you want to run more workers
 7. Go to "My Workers" tabs and wait until the status of all registered workers changes to "Active". Since the workers can only be activated at a beginning of an epoch, you may have to wait for a few minutes
