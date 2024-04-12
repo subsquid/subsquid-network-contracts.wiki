@@ -26,13 +26,13 @@ Please refer to the appropriate section for further instructions.
 ## Running using Docker
 
 #### Prerequisites
-* Docker engine (tested with version 25.0.4)
-* Docker compose (tested with version 2.24.7)
+* Docker engine (tested with version 24.0.4)
+* Docker compose (tested with version 2.19.1)
 
 #### Steps
 
 
-1. Create a new directory and save this [`run_worker.sh`](https://cdn.subsquid.io/worker/run_worker.sh) script in it.
+1. Create a new directory and save this [`run_worker.sh`](https://gist.githubusercontent.com/Wiezzel/604a0d812c40ae64899ed2361b43b0e5/raw/run_worker.sh) script in it.
 
 2. Generate your `key` file by running the following command in the newly created directory. It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
     ```
@@ -51,45 +51,83 @@ Please refer to the appropriate section for further instructions.
 
 ## Building from sources
 
-1. Install prerequisites (Rust, Git, Protobuf).
+1. Install prerequisites (Python, Rust, Protobuf).
 
     ```bash
-    apt install curl git build-essential pkg-config protobuf-compiler libsqlite3-dev
+    apt install python3.11 python3.11-venv gcc protobuf-compiler
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
     ```
 
-2. Clone & build worker. Obtain `SRC_SECRET` in the private node operator chat.
+2. Clone & build network node. Obtain `GITHUB_TOKEN` in the private node operator chat.
 
     ```bash
-    curl https://cdn.subsquid.io/worker/worker-0.3.1-<SRC_SECRET>.tar.gz -o worker.tar.gz
-    tar xf worker.tar.gz
-    cd worker-rs
-    cargo build --release
+    git clone --branch 0.2.5 https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
+    cd subsquid-network/transport
+    cargo build --release --bin node
     ```
 
-3. Load the default parameters. The libp2p address and port, specified in the `P2P_LISTEN_ADDRS` var, should be open (in the sample config the worker listens on `12345`).
+3. Create a new Python virtual env and install the worker package. Use the same GITHUB_TOKEN as on the previous step.
 
     ```bash
-    PUBLIC_IP=<your public IP> source .env
+    python3.11 -m venv env
+    . env/bin/activate
+    pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.2.4"
     ```
 
-    ⚠️ **Note:** Setting `PUBLIC_IP` is currently required for the node to be publicly discoverable.
-
-6. Run the worker. The command below uses `nohup`, you may also consider running it with `systemd` to tolerate server restarts. A key file will be created at the provided path if you don't have one.
-
+4. Generate your key file by running the following command (assuming you are in the `subsquid-network/transport` directory). It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
     ```bash
-    nohup cargo run --release -- \
-        --data-dir <path where you want to store downloaded data> \
-        p2p \
-        --key <file path where your key is stored>
+    cargo run --bin keygen > <FILE PATH WHERE YOUR KEY WILL BE SAVED>
+    Your peer ID: <THIS IS WHAT YOU NEED TO COPY>
     ```
 
-    It will display your local peer ID in the logs — please copy this ID, as it will be needed for on-chain worker registration.
 
 5. Register your worker by logging into the testnet Web APP with the Primary Wallet provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
 
-6. When the worker gets recognized by the scheduler, it should start downloading data and serving queries.
+6. Run the network node (assuming you are in the `subsquid-network/transport` directory). The command below uses `nohup`, you may also consider running it with `systemd`. The keyfile will be created at the provided path. The libp2p address and port, specified by the `--p2p-listen-addr` flag, should be open (in the reference command below the node listens on `12345`):
 
+    ```bash
+    nohup cargo run --release --bin node -- \
+        --p2p-listen-addrs /ip4/0.0.0.0/udp/12345/quic-v1 \
+        --key <FILE PATH WHERE YOUR KEY IS SAVED> \
+        --boot-nodes '12D3KooWSRvKpvNbsrGbLXGFZV7GYdcrYNh4W2nipwHHMYikzV58 /dns4/testnet.subsquid.io/udp/22445/quic-v1' \
+        --boot-nodes '12D3KooWQC9tPzj2ShLn39RFHS5SGbvbP2pEd7bJ61kSW2LwxGSB /dns4/testnet.subsquid.io/udp/22446/quic-v1' \
+        --bootstrap \
+        > network.log 2>&1 &
+    ```
+
+    If you see the error below in the console, ignore it.
+
+    ```
+    2023-06-21T08:59:52.427Z ERROR [subsquid_network_transport::transport] Error broadcasting message: InsufficientPeers
+    ```
+
+
+7. Setup read data access credentials, sentry, and RPC via env variables:
+
+    ```bash
+    cat <<EOF > .worker-env
+    export AWS_ACCESS_KEY_ID=66dfc7705583f6fd9520947ac10d7e9f
+    export AWS_SECRET_ACCESS_KEY=a68fdd7253232e30720a4c125f35a81bd495664a154b1643b5f5d4a4a5280a4f
+    export AWS_S3_ENDPOINT=https://7a28e49ec5f4a60c66f216392792ac38.r2.cloudflarestorage.com
+    export AWS_REGION=auto
+    export SENTRY_DSN=https://3d427b41736042ae85010ec2dc864f05@o1149243.ingest.sentry.io/4505589334081536
+    EOF
+
+    source .worker-env
+    ```
+
+8. Run the worker process (in the console where you have your virtualenv active). You may run it with `systemd` instead of `nohup` to tolerate server restarts.
+
+    ```bash
+    nohup python -m sqa.worker.p2p \
+        --scheduler-id 12D3KooWQER7HEpwsvqSzqzaiV36d3Bn6DZrnwEunnzS76pgZkMU \
+        --logs-collector-id 12D3KooWC3GvQVqnvPwWz23sTW8G8HVokMnox62A7mnL9wwaSujk \
+        --data-dir </path/where/you/want/to/store/downloaded/data> \
+        --proxy localhost:50051 \
+        --prometheus-port <port_on_which_you_want_to_expose_prometheus_metrics> \
+        --rpc-url https://sepolia-rollup.arbitrum.io/rpc \
+        > worker.log 2>&1 &
+    ```
 
 ## Retiring the worker (deprecated)
 Withdrawing an active worker is done in 2 steps:
@@ -109,15 +147,17 @@ Withdrawing an active worker is done in 2 steps:
 
 ### Where do I find PEER_ID ?
 
-It is printed when you run `keygen` (see steps for running worker using Docker).
+It is printed when you run `keygen` (see steps for running worker).
 
-It is also in the first line of the worker log output. For docker setup inspect the
-`worker` container logs with `docker compose logs | head`
+I is also in the first line of the worker log output. For docker setup, check the container `docker contrainer ls` and inspect the 
+`rpc_node` container logs with `docker logs -f <rpc_node_container_id>`
 
-The log line you are looking for should look like this
+If you install from service, check `network.log` file to where the logs are written.
+
+In both cases, the log line you are looking for should look like this
 
 ```
-INFO worker_rust::transport::p2p: Local peer ID: <THIS IS WHAT YOU NEED TO COPY>
+INFO  [subsquid_network_transport::transport] Local peer ID: <THIS IS WHAT YOU NEED TO COPY>
 ```
 
 ### How do I get `tSQD` tokens ?
@@ -132,9 +172,13 @@ Just ignore it
 
 Yes, copy the key file (located in the `key` file located at `KEY_PATH`) to the new working directory before starting. You don't need to re-register your worker.
 
+### I have just started my worker but see no logs
+
+This is normal. Wait for a few minutes and the logs should show the incoming data being downloaded.
+
 ### Should I build it from source or run with Docker?
 
-Docker is easier to set up. Building from sources is suitable only for experienced Linux/Unix users.
+Docker is easier to setup. Building from sources is suitable only for experienced Linux/Unix users.
 
 ### How do I check that my worker is updated to the latest version?
 
