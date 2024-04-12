@@ -1,6 +1,6 @@
 Before you run a worker node, you need to register it on-chain using our web application. Here are the steps to do this:
 
-1. Go to [https://app.subsquid.io/?testnet](https://app.subsquid.io?/testnet)
+1. Go to [https://app.subsquid.io/?testnet](https://app.subsquid.io/?testnet)
 
 2. Connect the EVM wallet (we recommend using Metamask). Use the Primary address you provided in the DeForm application to sign the log in message. 
 <img width="552" alt="image" src="https://github.com/subsquid/subsquid-network-contracts/assets/13373081/974d02fd-e578-42fc-b7b6-a4a5fd25b691">
