@@ -17,13 +17,13 @@ To run a single worker you need:
 
 The same Primary Address can be used to register multiple workers (if the vesting contract has sufficient funds).
 
-There are two options two run the worker:
-1. using Docker,
-2. from sources.
+Worker itself is available in two forms:
+1. as a Docker image,
+2. as source code.
 
 Please refer to the appropriate section for further instructions.
 
-## Running using Docker
+## Running a worker Docker image
 
 #### Prerequisites
 * Docker engine (tested with version 24.0.4)
@@ -39,17 +39,17 @@ Please refer to the appropriate section for further instructions.
     $ docker run --rm subsquid/rpc-node:0.2.5 keygen >key
     Your peer ID: <THIS IS WHAT YOU NEED TO COPY>
     ```
-    ⚠️ **Note:** Please make sure the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
+    ⚠️ **Note:** Please make sure that the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
 
 3. Register your worker by logging into the testnet Web APP with the Primary Wallet provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
 
-4. Make the `run_worker.sh` script executable and run `PUBLIC_IP=<your public ip> ./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
+4. Make the `run_worker.sh` script executable and run `PUBLIC_IP=<your public ip> ./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set the `LISTEN_PORT` environment variable.
 
     ⚠️ **Note:** Setting `PUBLIC_IP` is currently required for the node to be publicly discoverable.
 
-5. Check the container statuses with `docker contrainer ls`. Check the worker logs using `docker logs -f worker-1`. After some time the worker should output the downloaded data chunks. See [Docker docs](https://docs.docker.com/engine/reference/commandline/logs/) for a reference of Docker commands.
+5. Check the status of the containers with `docker container ls`. Check the worker logs using `docker logs -f worker-1`. After some time the worker should output some info on the downloaded data chunks. See [Docker docs](https://docs.docker.com/engine/reference/commandline/logs/) for a reference of Docker commands.
 
-## Building from sources
+## Building from the source
 
 1. Install prerequisites (Python, Rust, Protobuf).
 
@@ -58,7 +58,7 @@ Please refer to the appropriate section for further instructions.
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
     ```
 
-2. Clone & build network node. Obtain `GITHUB_TOKEN` in the private node operator chat.
+2. Clone & build a network node. Obtain `GITHUB_TOKEN` in the private node operator chat.
 
     ```bash
     git clone --branch 0.2.5 https://GITHUB_TOKEN@github.com/subsquid/subsquid-network.git
@@ -74,7 +74,7 @@ Please refer to the appropriate section for further instructions.
     pip install -U "subsquid-eth-archive[p2p-worker] @ git+https://GITHUB_TOKEN@github.com/subsquid/archive.py.git@0.2.4"
     ```
 
-4. Generate your key file by running the following command (assuming you are in the `subsquid-network/transport` directory). It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
+4. Enter the `subsquid-network/transport` directory and generate your key file by running the command below. It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
     ```bash
     cargo run --bin keygen > <FILE PATH WHERE YOUR KEY WILL BE SAVED>
     Your peer ID: <THIS IS WHAT YOU NEED TO COPY>
@@ -83,7 +83,7 @@ Please refer to the appropriate section for further instructions.
 
 5. Register your worker by logging into the testnet Web APP with the Primary Wallet provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
 
-6. Run the network node (assuming you are in the `subsquid-network/transport` directory). The command below uses `nohup`, you may also consider running it with `systemd`. The keyfile will be created at the provided path. The libp2p address and port, specified by the `--p2p-listen-addr` flag, should be open (in the reference command below the node listens on `12345`):
+6. Run the network node using the command below (assuming you are in the `subsquid-network/transport` directory). It uses `nohup`, but you may also consider daemonizing it with `systemd`. The libp2p address+port combination, specified by the `--p2p-listen-addr` flag, should be available for external connections (in the reference command below the node listens on `12345`):
 
     ```bash
     nohup cargo run --release --bin node -- \
@@ -100,7 +100,8 @@ Please refer to the appropriate section for further instructions.
     ```
     2023-06-21T08:59:52.427Z ERROR [subsquid_network_transport::transport] Error broadcasting message: InsufficientPeers
     ```
-
+> [!IMPORTANT]
+> Be careful when supplying the path to the key you created at step 4 via `--key`. If you supply the wrong path, a new random key will be automatically created there and your node will attempt to operate with a new (unregistered) peer ID - unsuccessfully.
 
 7. Setup read data access credentials, sentry, and RPC via env variables:
 
@@ -116,7 +117,7 @@ Please refer to the appropriate section for further instructions.
     source .worker-env
     ```
 
-8. Run the worker process (in the console where you have your virtualenv active). You may run it with `systemd` instead of `nohup` to tolerate server restarts.
+8. Run the worker process in a terminal where you have your virtualenv active. You may run it with `systemd` instead of `nohup` to tolerate server restarts.
 
     ```bash
     nohup python -m sqa.worker.p2p \
