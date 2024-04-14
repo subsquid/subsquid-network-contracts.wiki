@@ -153,7 +153,7 @@ It is printed when you run `keygen` (see the steps for running worker).
 It is also in the first line of the worker log output. For the docker setup, list the containers with `docker container ls` and inspect the 
 `rpc_node` container logs with `docker logs -f <rpc_node_container_id>`
 
-If you install from source, check `network.log` file to where the logs are written.
+If you installed your worker from source, check the `network.log` file.
 
 In both cases, the log line you are looking for should look like this
 
