@@ -41,7 +41,7 @@ Please refer to the appropriate section for further instructions.
     ```
     ⚠️ **Note:** Please make sure that the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
 
-3. Register your worker by logging into the testnet Web APP with the Primary Wallet provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
+3. Register your worker by logging into the testnet Web APP with the Primary Wallet you provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
 
 4. Make the `run_worker.sh` script executable and run `PUBLIC_IP=<your public ip> ./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set the `LISTEN_PORT` environment variable.
 
