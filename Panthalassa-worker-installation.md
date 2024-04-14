@@ -81,7 +81,7 @@ Please refer to the appropriate section for further instructions.
     ```
 
 
-5. Register your worker by logging into the testnet Web APP with the Primary Wallet provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
+5. Register your worker by logging into the testnet Web APP with the Primary Wallet you provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
 
 6. Run the network node using the command below (assuming you are in the `subsquid-network/transport` directory). It uses `nohup`, but you may also consider daemonizing it with `systemd`. The libp2p address+port combination, specified by the `--p2p-listen-addr` flag, should be available for external connections (in the reference command below the node listens on `12345`):
 
