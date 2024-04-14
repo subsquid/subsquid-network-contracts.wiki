@@ -148,7 +148,7 @@ Withdrawing an active worker is done in 2 steps:
 
 ### Where do I find PEER_ID ?
 
-It is printed when you run `keygen` (see steps for running worker).
+It is printed when you run `keygen` (see the steps for running worker).
 
 It is also in the first line of the worker log output. For the docker setup, list the containers with `docker container ls` and inspect the 
 `rpc_node` container logs with `docker logs -f <rpc_node_container_id>`
