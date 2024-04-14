@@ -183,7 +183,7 @@ Docker makes for an easier setup. Building from sources is suitable only for exp
 
 ### How do I check that my worker is updated to the latest version?
 
-Check the [pings endpoint](https://scheduler.testnet.subsquid.io/workers/pings) and locate the version by the PeerID.
+Check the [pings endpoint](https://scheduler.testnet.subsquid.io/workers/pings) and locate the version by your PeerID.
 
 ### Which Linux distro is recommended?
 
