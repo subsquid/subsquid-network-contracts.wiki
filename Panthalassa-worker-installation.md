@@ -103,7 +103,7 @@ Please refer to the appropriate section for further instructions.
 > [!IMPORTANT]
 > Be careful when supplying the path to the key you created at step 4 via `--key`. If you supply the wrong path, a new random key will be automatically created there and your node will attempt to operate with a new (unregistered) peer ID - unsuccessfully.
 
-7. Setup read data access credentials, sentry, and RPC via env variables:
+7. Set up the credentials for read-only S3 access, sentry, and RPC via env variables:
 
     ```bash
     cat <<EOF > .worker-env
@@ -138,7 +138,7 @@ Withdrawing an active worker is done in 2 steps:
     docker run subsquid/worker-registration:mirovia <PEER_ID> <WALLET_PRIVATE_KEY> deregister
     ```
 
-2. Wait for an epoch to end (currently max 30 minutes) and execute this command. The bond will immediately be transferred back to your wallet.
+2. Wait for an epoch to end (currently max 30 minutes) and execute this command. The bond will be be transferred back to your wallet immediately.
     ```
     docker run subsquid/worker-registration:mirovia <PEER_ID> <WALLET_PRIVATE_KEY> withdraw
     ```
@@ -150,10 +150,10 @@ Withdrawing an active worker is done in 2 steps:
 
 It is printed when you run `keygen` (see steps for running worker).
 
-I is also in the first line of the worker log output. For docker setup, check the container `docker contrainer ls` and inspect the 
+It is also in the first line of the worker log output. For the docker setup, list the containers with `docker container ls` and inspect the 
 `rpc_node` container logs with `docker logs -f <rpc_node_container_id>`
 
-If you install from service, check `network.log` file to where the logs are written.
+If you install from source, check `network.log` file to where the logs are written.
 
 In both cases, the log line you are looking for should look like this
 
@@ -163,7 +163,7 @@ INFO  [subsquid_network_transport::transport] Local peer ID: <THIS IS WHAT YOU N
 
 ### How do I get `tSQD` tokens ?
 
-The tokens are distributed to dedicated vesting contracts owned by the Primary address. Only node operators onboarded via a DeForm application received a `tSQD` allocation and thus can run worker(s)
+The tokens are distributed to dedicated vesting contracts owned by the Primary address. Only the node operators that were onboarded via the DeForm application received `tSQD` allocations and are thus capable of running worker(s)
 
 ### I see `Insufficient peers...` error in the worker logs
 
@@ -175,11 +175,11 @@ Yes, copy the key file (located in the `key` file located at `KEY_PATH`) to the 
 
 ### I have just started my worker but see no logs
 
-This is normal. Wait for a few minutes and the logs should show the incoming data being downloaded.
+This is normal. Wait for a few minutes and the logs should show some data being downloaded.
 
 ### Should I build it from source or run with Docker?
 
-Docker is easier to setup. Building from sources is suitable only for experienced Linux/Unix users.
+Docker makes for an easier setup. Building from sources is suitable only for experienced Linux/Unix users.
 
 ### How do I check that my worker is updated to the latest version?
 
@@ -193,7 +193,7 @@ We recommend Ubuntu 22.04 LTS
 
 This is a docker issue, not a problem with the worker. Look at [this GitHub issue](https://github.com/docker/for-linux/issues/140) and [this Stackoverflow thread](https://stackoverflow.com/questions/46843711/docker-error-grabbing-logs-invalid-character-x00-looking-for-beginning-of-v) for more context.
 
-### How do I check if my worker is up-to-date and runnning?
+### How do I check if my worker is up-to-date and running?
 
-Copy your peer ID, and look for an entry on [this page](https://scheduler.testnet.subsquid.io/workers/pings). If the last ping timestamp is <1 minute ago, and the listed version is recent, you should be good. Alternatively, you can use [this Python script](https://gist.github.com/Wiezzel/6e7577ee439b055a28d6980b0a217aa4).
+Copy your peer ID and look for an entry on [this page](https://scheduler.testnet.subsquid.io/workers/pings). If the last ping timestamp is <1 minute ago, and the listed version is the most recent one, you should be good. Alternatively, you can use [this Python script](https://gist.github.com/Wiezzel/6e7577ee439b055a28d6980b0a217aa4).
 
