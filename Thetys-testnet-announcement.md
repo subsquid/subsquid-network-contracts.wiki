@@ -15,11 +15,11 @@ The Thetys testnet incentives are solely based on the `tSQD` rewards claimed by 
 
 To run a worker node, `100_000` `tSQD` should be bonded in the Thethys testnet worker registry contract. There are two options to get these funds:
 
-- Withdraw from the Panthalassa Contract. THIS OPTION IS ONLY AVAILABLE FOR PANTHALASSA PARTICIPANTS. Run
+1) Withdraw from the Panthalassa Contract. THIS OPTION IS ONLY AVAILABLE FOR PANTHALASSA PARTICIPANTS. Run
 
 ```
 docker run  -e PRIVATE_KEY=<YOUR_PRIVATE_KEY> --pull always subsquid/reclaim
 ```
 Use the private key of your Panthalassa primary address to withdraw the funds back to the vesting  contract.
 
-- **[TBA LATER]** Apply for Thetys testnet by filling a DeForm application form.
+2) **[TBA LATER]** Apply for Thetys testnet by filling a DeForm application form.
