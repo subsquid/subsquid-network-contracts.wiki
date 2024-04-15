@@ -16,13 +16,13 @@ To run a single worker you need:
 
 The same Primary Address can be used to register multiple workers (if the vesting contract has sufficient funds).
 
-There are two options two run the worker:
-1. using Docker,
-2. from sources.
+Worker itself is available in two forms:
+1. as a Docker image,
+2. as source code.
 
 Please refer to the appropriate section for further instructions.
 
-## Running using Docker
+## Running a worker Docker image
 
 #### Prerequisites
 * Docker engine (tested with version 25.0.4)
@@ -33,22 +33,22 @@ Please refer to the appropriate section for further instructions.
 
 1. Create a new directory and save this [`run_worker.sh`](https://cdn.subsquid.io/worker/run_worker.sh) script in it.
 
-2. Generate your `key` file by running the following command in the newly created directory. It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
+2. Generate your `key` file by running the command below in the newly created directory. It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
     ```
     $ docker run --rm subsquid/rpc-node:0.2.5 keygen >key
     Your peer ID: <THIS IS WHAT YOU NEED TO COPY>
     ```
-    ⚠️ **Note:** Please make sure the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
+    ⚠️ **Note:** Please make sure that the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
 
-3. Register your worker by logging into the testnet Web APP with the Primary Wallet provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
+3. Register your worker by logging into the testnet Web APP with the Primary Wallet you provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
 
-4. Make the `run_worker.sh` script executable and run `PUBLIC_IP=<your public ip> ./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set `LISTEN_PORT` environment variable.
+4. Make the `run_worker.sh` script executable and run `PUBLIC_IP=<your public ip> ./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set the `LISTEN_PORT` environment variable.
 
     ⚠️ **Note:** Setting `PUBLIC_IP` is currently required for the node to be publicly discoverable.
 
-5. Check the container statuses with `docker contrainer ls`. Check the worker logs using `docker logs -f worker-1`. After some time the worker should output the downloaded data chunks. See [Docker docs](https://docs.docker.com/engine/reference/commandline/logs/) for a reference of Docker commands.
+5. Check the status of the containers with `docker container ls`. Check the worker logs using `docker logs -f worker-1`. After some time the worker should output some info on the downloaded data chunks. See [Docker docs](https://docs.docker.com/engine/reference/commandline/logs/) for a reference of Docker commands.
 
-## Building from sources
+## Building from the source
 
 1. Install prerequisites (Rust, Git, Protobuf, etc).
 
@@ -57,7 +57,7 @@ Please refer to the appropriate section for further instructions.
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
     ```
 
-2. Clone & build worker. Obtain `SRC_SECRET` in the private node operator chat.
+2. Clone & build the worker. Obtain `SRC_SECRET` in the private node operator chat.
 
     ```bash
     curl https://cdn.subsquid.io/worker/worker-0.3.1-<SRC_SECRET>.tar.gz -o worker.tar.gz
@@ -66,7 +66,7 @@ Please refer to the appropriate section for further instructions.
     cargo build --release
     ```
 
-3. Load the default parameters. The libp2p address and port, specified in the `P2P_LISTEN_ADDRS` var, should be open (in the sample config the worker listens on `12345`).
+3. Load the default parameters. The libp2p address and port, specified in the `P2P_LISTEN_ADDRS` var, should be available for external connections (in the sample config the worker listens on `12345`).
 
     ```bash
     PUBLIC_IP=<your public IP> source .env
@@ -74,7 +74,7 @@ Please refer to the appropriate section for further instructions.
 
     ⚠️ **Note:** Setting `PUBLIC_IP` is currently required for the node to be publicly discoverable.
 
-6. Run the worker. The command below uses `nohup`, you may also consider running it with `systemd` to tolerate server restarts. A key file will be created at the provided path if you don't have one.
+4. Run the worker using the command below. It uses `nohup`, but you may also consider daemonizing it with `systemd` to tolerate server restarts. A key file will be created at the provided path if you don't have one.
 
     ```bash
     nohup cargo run --release -- \
@@ -85,7 +85,10 @@ Please refer to the appropriate section for further instructions.
 
     It will display your local peer ID in the logs — please copy this ID, as it will be needed for on-chain worker registration.
 
-5. Register your worker by logging into the testnet Web APP with the Primary Wallet provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
+> [!IMPORTANT]
+> Be careful when supplying the path to the existing key. If you supply the wrong path, a new random key will be automatically created there and your node will attempt to operate with a new (unregistered) peer ID — unsuccessfully.
+
+5. Register your worker by logging into the testnet Web APP with the Primary Wallet you provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
 
 6. When the worker gets recognized by the scheduler, it should start downloading data and serving queries.
 
@@ -94,9 +97,9 @@ Please refer to the appropriate section for further instructions.
 
 ### Where do I find PEER_ID ?
 
-It is printed when you run `keygen` (see steps for running worker using Docker).
+It is printed when you run `keygen` (see the steps for running worker using Docker).
 
-It is also in the first line of the worker log output. For docker setup inspect the
+It is also in the first line of the worker log output. For the docker setup, list the containers with `docker container ls` and inspect the
 `worker` container logs with `docker compose logs | head`
 
 The log line you are looking for should look like this
@@ -119,11 +122,11 @@ Yes, copy the key file (located in the `key` file located at `KEY_PATH`) to the 
 
 ### Should I build it from source or run with Docker?
 
-Docker is easier to set up. Building from sources is suitable only for experienced Linux/Unix users.
+Docker makes for an easier setup. Building from sources is suitable only for experienced Linux/Unix users.
 
 ### How do I check that my worker is updated to the latest version?
 
-Check the [pings endpoint](https://scheduler.testnet.subsquid.io/workers/pings) and locate the version by the PeerID.
+Check the [pings endpoint](https://scheduler.testnet.subsquid.io/workers/pings) and locate the version by your PeerID.
 
 ### Which Linux distro is recommended?
 
@@ -131,8 +134,8 @@ We recommend Ubuntu 22.04 LTS
 
 ### I see `error from daemon in stream: Error grabbing logs`
 
-This is a docker issue, not a problem with the worker. Look at [this GitHub issue](https://github.com/docker/for-linux/issues/140) and [this Stackoverflow thread](https://stackoverflow.com/questions/46843711/docker-error-grabbing-logs-invalid-character-x00-looking-for-beginning-of-v) for more context.
+This is a docker issue, not a problem with the worker. Look at [this GitHub issue](https://github.com/docker/for-linux/issues/140) and [this StackOverflow thread](https://stackoverflow.com/questions/46843711/docker-error-grabbing-logs-invalid-character-x00-looking-for-beginning-of-v) for more context.
 
-### How do I check if my worker is up-to-date and runnning?
+### How do I check if my worker is up-to-date and running?
 
-Copy your peer ID, and look for an entry on [this page](https://scheduler.testnet.subsquid.io/workers/pings). If the last ping timestamp is <1 minute ago, and the listed version is recent, you should be good. Alternatively, you can use [this Python script](https://gist.github.com/Wiezzel/6e7577ee439b055a28d6980b0a217aa4).
+Copy your peer ID and look for an entry on [this page](https://scheduler.testnet.subsquid.io/workers/pings). If the last ping timestamp is <1 minute ago, and the listed version is the most recent one, you should be good. Alternatively, you can use [this Python script](https://gist.github.com/Wiezzel/6e7577ee439b055a28d6980b0a217aa4).
