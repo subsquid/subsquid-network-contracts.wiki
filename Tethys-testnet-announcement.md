@@ -23,3 +23,7 @@ docker run  -e PRIVATE_KEY=<YOUR_PRIVATE_KEY> --pull always subsquid/reclaim
 Use the private key of your Panthalassa primary address to withdraw the funds back to the vesting  contract.
 
 2) **[TBA LATER]** Apply for Tethys testnet by filling a DeForm application form.
+
+# Running a node
+
+A new performant Rust-based client has been developed for the Tethys testnet. Consult the [worker installation page](https://github.com/subsquid/subsquid-network-contracts/wiki/Tethys-worker-installation)
