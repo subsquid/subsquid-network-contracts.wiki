@@ -107,7 +107,7 @@ INFO worker_rust::transport::p2p: Local peer ID: <THIS IS WHAT YOU NEED TO COPY>
 
 ### How do I get `tSQD` tokens ?
 
-The tokens are distributed to dedicated vesting contracts owned by the Primary address. Only node operators onboarded via a DeForm application received a `tSQD` allocation and thus can run worker(s)
+See the [Tethys annoucement page](https://github.com/subsquid/subsquid-network-contracts/wiki/Tethys-testnet-announcement) page for details.
 
 ### I see `Insufficient peers...` error in the worker logs
 
