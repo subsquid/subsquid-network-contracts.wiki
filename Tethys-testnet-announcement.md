@@ -18,9 +18,9 @@ To run a worker node, `100_000` `tSQD` should be bonded in the Tethys testnet wo
 1) Withdraw from the Panthalassa Contract. THIS OPTION IS ONLY AVAILABLE FOR PANTHALASSA PARTICIPANTS. Run
 
 ```
-docker run  -e PRIVATE_KEY=<YOUR_PRIVATE_KEY> --pull always subsquid/reclaim
+docker run --pull always -e "PRIVATE_KEY=<primary address private key>"  subsquid/reclaim
 ```
-Use the private key of your Panthalassa primary address to withdraw the funds back to the vesting  contract.
+Use the private key of your Panthalassa primary address to withdraw the funds back to the vesting  contract. Make sure the private key is hex encoded and starts with `0x...`
 
 2) **[TBA LATER]** Apply for Tethys testnet by filling a DeForm application form.
 
