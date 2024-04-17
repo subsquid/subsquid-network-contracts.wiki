@@ -33,7 +33,7 @@ Please refer to the appropriate section for further instructions.
 
 1. Create a new directory and save this [`run_worker.sh`](https://cdn.subsquid.io/worker/run_worker.sh) script in it.
 
-2. Generate your `key` file by running the command below in the newly created directory. It will display your peer ID – please copy this ID, as it will be needed for on-chain worker registration.
+2. Generate your `key` file by running the command below in the newly created directory. It will display your peer ID — please copy this ID, as it will be needed for on-chain worker registration.
     ```
     $ docker run --rm subsquid/rpc-node:0.2.5 keygen >key
     Your peer ID: <THIS IS WHAT YOU NEED TO COPY>
@@ -42,9 +42,7 @@ Please refer to the appropriate section for further instructions.
 
 3. Register your worker by logging into the testnet Web APP with the Primary Wallet you provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
 
-4. Make the `run_worker.sh` script executable and run `PUBLIC_IP=<your public ip> ./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored – please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set the `LISTEN_PORT` environment variable.
-
-    ⚠️ **Note:** Setting `PUBLIC_IP` is currently required for the node to be publicly discoverable.
+4. Make the `run_worker.sh` script executable and run `./run_worker.sh <DATA_DIR> up -d` to start the node. `<DATA_DIR>` is a directory where the downloaded data will be stored — please make sure it exists and can accommodate up to 1 TB of data. If you want to use a different port than the default 12345, set the `LISTEN_PORT` environment variable.
 
 5. Check the status of the containers with `docker container ls`. Check the worker logs using `docker logs -f worker-1`. After some time the worker should output some info on the downloaded data chunks. See [Docker docs](https://docs.docker.com/engine/reference/commandline/logs/) for a reference of Docker commands.
 
@@ -60,7 +58,7 @@ Please refer to the appropriate section for further instructions.
 2. Clone & build the worker. Obtain `SRC_SECRET` in the private node operator chat.
 
     ```bash
-    curl https://cdn.subsquid.io/worker/worker-0.3.1-<SRC_SECRET>.tar.gz -o worker.tar.gz
+    curl https://cdn.subsquid.io/worker/worker-0.3.3-<SRC_SECRET>.tar.gz -o worker.tar.gz
     tar xf worker.tar.gz
     cd worker-rs
     cargo build --release
@@ -69,10 +67,8 @@ Please refer to the appropriate section for further instructions.
 3. Load the default parameters. The libp2p address and port, specified in the `P2P_LISTEN_ADDRS` var, should be available for external connections (in the sample config the worker listens on `12345`).
 
     ```bash
-    PUBLIC_IP=<your public IP> source .env
+    source .env
     ```
-
-    ⚠️ **Note:** Setting `PUBLIC_IP` is currently required for the node to be publicly discoverable.
 
 4. Run the worker using the command below. It uses `nohup`, but you may also consider daemonizing it with `systemd` to tolerate server restarts. A key file will be created at the provided path if you don't have one.
 
