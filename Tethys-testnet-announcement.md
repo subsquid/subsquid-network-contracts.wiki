@@ -26,6 +26,6 @@ Use the private key of your Panthalassa primary address to withdraw the funds ba
 
 # Running a node
 
-A new performant Rust-based client has been developed for the Tethys testnet. Run the worker and register the worker PeerID using the [Subsquid Network App](...)
+A new performant Rust-based client has been developed for the Tethys testnet. Run the worker and register the worker PeerID using the [Subsquid Network App](https://https://network.subsquid.io/). You should connect your primary wallet and the tokens locked in a vesting contract will be available for bonding. 
 
 Consult the [worker installation page](https://github.com/subsquid/subsquid-network-contracts/wiki/Tethys-worker-installation) for details. 
