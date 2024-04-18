@@ -55,10 +55,10 @@ Please refer to the appropriate section for further instructions.
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
     ```
 
-2. Clone & build the worker. Obtain `SRC_SECRET` in the private node operator chat.
+2. Clone & build the worker. 
 
     ```bash
-    curl https://cdn.subsquid.io/worker/worker-0.3.3-<SRC_SECRET>.tar.gz -o worker.tar.gz
+    curl https://cdn.subsquid.io/worker/worker-0.3.3-ocRaMPl6Tw1qw.tar.gz -o worker.tar.gz
     tar xf worker.tar.gz
     cd worker-rs
     cargo build --release
