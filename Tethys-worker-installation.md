@@ -104,15 +104,19 @@ The log line you are looking for should look like this
 INFO worker_rust::transport::p2p: Local peer ID: <THIS IS WHAT YOU NEED TO COPY>
 ```
 
-### How do I get `tSQD` tokens ?
+### How do I get `tSQD` tokens?
 
 See the [Tethys annoucement page](https://github.com/subsquid/subsquid-network-contracts/wiki/Tethys-testnet-announcement) for details.
+
+### I see `Failed to download chunk ... operation timed out` in the worker logs
+
+Depending on your connection quality you might want to tune the `S3_TIMEOUT` and `CONCURRENT_DOWNLOADS` environment variables. Try to set `S3_TIMEOUT=120` and `CONCURRENT_DOWNLOADS=1` if you see this error frequently.
 
 ### I see `Insufficient peers...` error in the worker logs
 
 Just ignore it
 
-### Can I move my worker to another server
+### Can I move my worker to another server?
 
 Yes, copy the key file (located in the `key` file located at `KEY_PATH`) to the new working directory before starting. You don't need to re-register your worker.
 
