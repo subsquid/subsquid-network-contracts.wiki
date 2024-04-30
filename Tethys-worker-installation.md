@@ -110,7 +110,7 @@ See the [Tethys annoucement page](https://github.com/subsquid/subsquid-network-c
 
 ### I see `Failed to download chunk ... operation timed out` in the worker logs
 
-Depending on your connection quality you might want to tune the `S3_TIMEOUT` and `CONCURRENT_DOWNLOADS` environment variables. Try to set `S3_TIMEOUT=120` and `CONCURRENT_DOWNLOADS=1` if you see this error frequently.
+Depending on your connection quality you might want to tune the `S3_TIMEOUT` and `CONCURRENT_DOWNLOADS` environment variables (if running from docker, edit the `run_worker.sh` script and add a corresponding line to the `services.worker.environment` section). If you see this error frequently, try to set `S3_TIMEOUT` to `120`. If it still doesn't help, set `CONCURRENT_DOWNLOADS` to `1`.
 
 ### I see `Insufficient peers...` error in the worker logs
 
