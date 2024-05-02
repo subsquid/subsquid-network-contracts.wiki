@@ -38,7 +38,7 @@ Please refer to the appropriate section for further instructions.
     $ docker run --rm subsquid/rpc-node:0.2.5 keygen >key
     Your peer ID: <THIS IS WHAT YOU NEED TO COPY>
     ```
-    ⚠️ **Note:** Please make sure that the generated file is safe and secure (i.e. it will not be deleted accidentally and cannot be accessed by unauthorized parties).
+    ⚠️ **Note:** Please make sure that the generated file is safe and secure (i.e., it will not be deleted accidentally and cannot be accessed by unauthorized parties).
 
 3. Register your worker by logging into the testnet Web APP with the Primary Wallet you provided in the onboarding form. You will need the Peer ID from the previous step.  [[See the detailed instructions here|Worker-on‐chain-registration]].
 
@@ -91,7 +91,7 @@ Please refer to the appropriate section for further instructions.
 
 ## FAQ
 
-### Where do I find PEER_ID ?
+### Where do I find PEER_ID?
 
 It is printed when you run `keygen` (see the steps for running worker using Docker).
 
@@ -110,7 +110,7 @@ See the [Tethys annoucement page](https://github.com/subsquid/subsquid-network-c
 
 ### I see `Failed to download chunk ... operation timed out` in the worker logs
 
-Depending on your connection quality you might want to tune the `S3_TIMEOUT` and `CONCURRENT_DOWNLOADS` environment variables (if running from docker, edit the `run_worker.sh` script and add a corresponding line to the `services.worker.environment` section). If you see this error frequently, try to set `S3_TIMEOUT` to `120`. If it still doesn't help, set `CONCURRENT_DOWNLOADS` to `1`.
+Depending on your connection quality, you might want to tune the `S3_TIMEOUT` and `CONCURRENT_DOWNLOADS` environment variables. In case you're using our Docker image, edit the `run_worker.sh` script and add lines setting these vars to the `services.worker.environment` section. If you encounter this error frequently, try to set S3_TIMEOUT to 120. If it still doesn't help, set CONCURRENT_DOWNLOADS to 1.
 
 ### I see `Insufficient peers...` error in the worker logs
 
