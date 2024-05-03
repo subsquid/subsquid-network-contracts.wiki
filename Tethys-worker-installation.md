@@ -58,17 +58,13 @@ Please refer to the appropriate section for further instructions.
 2. Clone & build the worker. 
 
     ```bash
-    curl https://cdn.subsquid.io/worker/worker-0.3.5.tar.gz -o worker.tar.gz
+    curl https://cdn.subsquid.io/worker/worker-0.3.6.tar.gz -o worker.tar.gz
     tar xf worker.tar.gz
     cd worker-rs
     cargo build --release
     ```
 
-3. Load the default parameters. The libp2p address and port, specified in the `P2P_LISTEN_ADDRS` var, should be available for external connections (in the sample config the worker listens on `12345`).
-
-    ```bash
-    source .env
-    ```
+3. (optional) Edit parameters in the `.env` file. The libp2p address and port, specified in the `P2P_LISTEN_ADDRS` var, should be available for external connections (in the sample config the worker listens on `12345`).
 
 4. Run the worker using the command below. It uses `nohup`, but you may also consider daemonizing it with `systemd` to tolerate server restarts. A key file will be created at the provided path if you don't have one.
 
@@ -80,6 +76,8 @@ Please refer to the appropriate section for further instructions.
     ```
 
     It will display your local peer ID in the logs — please copy this ID, as it will be needed for on-chain worker registration.
+
+    You can also add the `--port <port>` to specify the Prometheus metrics port instead of the default `8000`.
 
 > [!IMPORTANT]
 > Be careful when supplying the path to the existing key. If you supply the wrong path, a new random key will be automatically created there and your node will attempt to operate with a new (unregistered) peer ID — unsuccessfully.
