@@ -60,7 +60,7 @@ Please refer to the appropriate section for further instructions.
     ```bash
     curl https://cdn.subsquid.io/worker/worker-1.0.0-rc1.tar.gz -o worker.tar.gz
     tar xf worker.tar.gz
-    cd worker-rs
+    cd subsquid-worker
     cargo build --release
     ```
 
