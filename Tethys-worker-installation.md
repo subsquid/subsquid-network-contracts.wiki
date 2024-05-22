@@ -110,6 +110,9 @@ See the [Tethys annoucement page](https://github.com/subsquid/subsquid-network-c
 
 Depending on your connection quality, you might want to tune the `S3_TIMEOUT` and `CONCURRENT_DOWNLOADS` environment variables. In case you're using our Docker image, edit the `run_worker.sh` script and add lines setting these vars to the `services.worker.environment` section. If you encounter this error frequently, try to set S3_TIMEOUT to 120. If it still doesn't help, set CONCURRENT_DOWNLOADS to 1.
 
+### Worker crashes with the message `Trying to collect logs up to ...`
+Something is wrong with your local data. Stop the worker, remove the entire data directory and start it again.
+
 ### I see `Insufficient peers...` error in the worker logs
 
 Just ignore it
