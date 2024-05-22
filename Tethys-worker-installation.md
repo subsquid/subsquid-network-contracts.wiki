@@ -58,7 +58,7 @@ Please refer to the appropriate section for further instructions.
 2. Clone & build the worker. 
 
     ```bash
-    curl https://cdn.subsquid.io/worker/worker-1.0.0-rc1.tar.gz -o worker.tar.gz
+    curl https://cdn.subsquid.io/worker/worker-1.0.0-rc2.tar.gz -o worker.tar.gz
     tar xf worker.tar.gz
     cd subsquid-worker
     cargo build --release
