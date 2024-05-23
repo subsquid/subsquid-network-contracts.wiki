@@ -55,12 +55,13 @@ Please refer to the appropriate section for further instructions.
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
     ```
 
-2. Clone & build the worker. 
+2. Download and unpack the sources from the latest [release](https://github.com/subsquid/worker-rs/releases).
 
-    ```bash
-    curl https://cdn.subsquid.io/worker/worker-1.0.0-rc2.tar.gz -o worker.tar.gz
-    tar xf worker.tar.gz
+3. Build the worker.
+
+    ```
     cd subsquid-worker
+    mv .env.testnet .env
     cargo build --release
     ```
 
